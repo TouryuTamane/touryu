@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🐈‍⬛</text></svg>">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>桃琉珠猫（とうりゅう たまね） | Touryu Lab</title>
+  <style>
+    :root {
+      --bg: #0a0b0e;
+      --card: #15171e;
+      --border: #262936;
+      --text: #f1f3f5;
+      --muted: #9aa0b2;
+      --accent: #38bdf8;
+      --tag-bg: #1e222d;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Hiragino Sans", "Noto Sans JP", sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      padding: 0 16px 48px;
+    }
+    .container {
+      max-width: 600px;
+      margin: 0 auto;
+    }
+    /* ヘッダー装飾（バナー画像表示） */
+    .banner {
+      width: 100%;
+      border-bottom: 1px solid var(--border);
+      border-radius: 0 0 16px 16px;
+      overflow: hidden;
+      background-color: #15171e;
+    }
+    .banner img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+    .profile-header {
+      padding: 20px 4px 16px;
+    }
+    .name {
+      font-size: 1.45rem;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+    }
+    .handle {
+      color: var(--muted);
+      font-size: 0.9rem;
+      margin-bottom: 12px;
+    }
+    .bio {
+      font-size: 0.95rem;
+      margin-bottom: 12px;
+    }
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 14px;
+    }
+    .tag {
+      background: var(--tag-bg);
+      color: var(--accent);
+      font-size: 0.8rem;
+      padding: 3px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+    }
+    .meta {
+      color: var(--muted);
+      font-size: 0.85rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+    .section-title {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin: 26px 0 12px;
+      padding-left: 4px;
+    }
+    .links-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .link-card {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 16px;
+      text-decoration: none;
+      color: var(--text);
+      transition: transform 0.15s ease, border-color 0.15s ease;
+    }
+    .link-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--accent);
+    }
+    .link-info strong {
+      display: block;
+      font-size: 1rem;
+    }
+    .link-info span {
+      display: block;
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+    .arrow {
+      color: var(--muted);
+      font-size: 1.1rem;
+    }
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.8rem;
+      margin-top: 40px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+<div class="banner">
+      <img src="./banner.jpg" alt="TouryuTamane バナーイラスト">
+    </div>
+    <header class="profile-header">
+      <h1 class="name">桃琉 珠猫（とうりゅう たまね）</h1>
+      <div class="handle">@TouryuTamane</div>
+      <p class="bio">
+        ♀⚥、認知症対応グループホーム、訪問介護、重度訪問介護、高齢者デイサービス、障害者グルホ、小規模多機能、今はグループホームで仕事をしてます。<br>
+        アコギ弾き語り。カラオケ。時々SMチック…<br>
+        休日は Linux・Rust での個人開発や電子工作（Raspberry Pi / Proxmox）を楽しんでいます。
+      </p>
+      <div class="tags">
+        <span class="tag">#GID</span>
+        <span class="tag">#MtF</span>
+        <span class="tag">#LGBT</span>
+        <span class="tag">#TG</span>
+        <span class="tag">#TS</span>
+        <span class="tag">#S女</span>
+        <span class="tag">#M女</span>
+        <span class="tag">#共感覚</span>
+        <span class="tag">#ADHD</span>
+      </div>
+      <div class="meta">
+        <span>📍 名古屋市</span>
+        <span>🎂 8月30日</span>
+      </div>
+    </header>
+
+<div class="section-title">Apps &amp; Games（Touryu Series）</div>
+    <div class="links-grid">
+      <a class="link-card" href="https://touryu-invader.pages.dev/" target="_blank" rel="noopener">
+        <div class="link-info">
+          <strong>👾 SPACE INVADERS ARCADE</strong>
+          <span>ネオン・レトロ風ブラウザインベーダー（PWA対応）</span>
+        </div>
+        <span class="arrow">→</span>
+      </a>
+      <!--
+      <a class="link-card" href="https://invader.ttn.mydns.jp" target="_blank" rel="noopener">
+        <div class="link-info">
+          <strong>👾 SPACE INVADERS ARCADE</strong>
+          <span>ネオン・レトロ風ブラウザインベーダー（PWA対応）</span>
+        </div>
+        <span class="arrow">→</span>
+      </a>
+      -->
+      <a class="link-card" href="https://github.com/TouryuTamane/lz-editor" target="_blank" rel="noopener">
+        <div class="link-info">
+          <strong>📝 LZ Editor</strong>
+          <span>Rust + egui 製 VZ Editor 風 2画面ファイラ＆テキストエディタ</span>
+        </div>
+        <span class="arrow">→</span>
+      </a>
+    </div>
+
+    <div class="section-title">Media &amp; Social</div>
+    <div class="links-grid">
+      <a class="link-card" href="https://x.com/TouryuTamane" target="_blank" rel="noopener">
+        <div class="link-info">
+          <strong>𝕏 X（旧Twitter）</strong>
+          <span>日々のつぶやき・工作ログ・開発進捗</span>
+        </div>
+        <span class="arrow">→</span>
+      </a>
+      <a class="link-card" href="https://note.com/touryutamane" target="_blank" rel="noopener">
+        <div class="link-info">
+          <strong>📓 note</strong>
+          <span>毎日更新のエッセイ・思考の記録</span>
+        </div>
+        <span class="arrow">→</span>
+      </a>
+      <a class="link-card" href="https://qiita.com/Tamane" target="_blank" rel="noopener">
+        <div class="link-info">
+          <strong>💻 Qiita</strong>
+          <span>Linux・Ubuntu・Rust・インフラ技術検証記事</span>
+        </div>
+        <span class="arrow">→</span>
+      </a>
+      <a class="link-card" href="https://www.youtube.com/@touryutamane" target="_blank" rel="noopener">
+        <div class="link-info">
+          <strong>🎸 YouTube</strong>
+          <span>アコースティックギター弾き語りカバー</span>
+        </div>
+        <span class="arrow">→</span>
+      </a>
+      <a class="link-card" href="https://github.com/TouryuTamane" target="_blank" rel="noopener">
+        <div class="link-info">
+          <strong>🐙 GitHub</strong>
+          <span>公開リポジトリ・自作ツール一覧</span>
+        </div>
+        <span class="arrow">→</span>
+      </a>
+    </div>
+
+    <footer>
+      &copy; 2026 TouryuTamane
+    </footer>
+  </div>
+</body>
+</html>
