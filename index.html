@@ -108,6 +108,10 @@
       transform: translateY(-2px);
       border-color: var(--accent);
     }
+    .link-info {
+      min-width: 0;
+      padding-right: 12px;
+    }
     .link-info strong {
       display: block;
       font-size: 1rem;
@@ -118,9 +122,24 @@
       color: var(--muted);
       margin-top: 2px;
     }
+    .card-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
+      margin-top: 6px;
+    }
+    .card-tag {
+      background: var(--tag-bg);
+      color: var(--accent);
+      font-size: 0.72rem;
+      padding: 1px 8px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+    }
     .arrow {
       color: var(--muted);
       font-size: 1.1rem;
+      flex-shrink: 0;
     }
     footer {
       text-align: center;
@@ -132,18 +151,18 @@
 </head>
 <body>
   <div class="container">
-<div class="banner">
-      <img src="./banner.jpg" alt="TouryuTamane バナーイラスト">
+    <div class="banner">
+      <img id="banner-img" src="./banner.jpg" alt="TouryuTamane バナーイラスト">
     </div>
     <header class="profile-header">
-      <h1 class="name">桃琉 珠猫（とうりゅう たまね）</h1>
-      <div class="handle">@TouryuTamane</div>
-      <p class="bio">
+      <h1 id="profile-name" class="name">桃琉 珠猫（とうりゅう たまね）</h1>
+      <div id="profile-handle" class="handle">@TouryuTamane</div>
+      <p id="profile-bio" class="bio">
         ♀⚥、認知症対応グループホーム、訪問介護、重度訪問介護、高齢者デイサービス、障害者グルホ、小規模多機能、今はグループホームで仕事をしてます。<br>
         アコギ弾き語り。カラオケ。時々SMチック…<br>
         休日は Linux・Rust での個人開発や電子工作（Raspberry Pi / Proxmox）を楽しんでいます。
       </p>
-      <div class="tags">
+      <div id="profile-tags" class="tags">
         <span class="tag">#GID</span>
         <span class="tag">#MtF</span>
         <span class="tag">#LGBT</span>
@@ -154,81 +173,235 @@
         <span class="tag">#共感覚</span>
         <span class="tag">#ADHD</span>
       </div>
-      <div class="meta">
+      <div id="profile-meta" class="meta">
         <span>📍 名古屋市</span>
         <span>🎂 8月30日</span>
       </div>
     </header>
 
-<div class="section-title">Apps &amp; Games（Touryu Series）</div>
-    <div class="links-grid">
-      <a class="link-card" href="https://touryu-invader.pages.dev/" target="_blank" rel="noopener">
-        <div class="link-info">
-          <strong>👾 SPACE INVADERS ARCADE</strong>
-          <span>ネオン・レトロ風ブラウザインベーダー（PWA対応）</span>
-        </div>
-        <span class="arrow">→</span>
-      </a>
-      <!--
-      <a class="link-card" href="https://invader.ttn.mydns.jp" target="_blank" rel="noopener">
-        <div class="link-info">
-          <strong>👾 SPACE INVADERS ARCADE</strong>
-          <span>ネオン・レトロ風ブラウザインベーダー（PWA対応）</span>
-        </div>
-        <span class="arrow">→</span>
-      </a>
-      -->
-      <a class="link-card" href="https://github.com/TouryuTamane/lz-editor" target="_blank" rel="noopener">
-        <div class="link-info">
-          <strong>📝 LZ Editor</strong>
-          <span>Rust + egui 製 VZ Editor 風 2画面ファイラ＆テキストエディタ</span>
-        </div>
-        <span class="arrow">→</span>
-      </a>
-    </div>
+    <main id="sections-root">
+      <div class="section-title">Apps &amp; Games（Touryu Series）</div>
+      <div class="links-grid">
+        <a class="link-card" href="https://touryu-invader.pages.dev/" target="_blank" rel="noopener">
+          <div class="link-info">
+            <strong>👾 SPACE INVADERS ARCADE</strong>
+            <span>ネオン・レトロ風ブラウザインベーダー（PWA対応）</span>
+          </div>
+          <span class="arrow">→</span>
+        </a>
+        <a class="link-card" href="https://github.com/TouryuTamane/lz-editor" target="_blank" rel="noopener">
+          <div class="link-info">
+            <strong>📝 LZ Editor</strong>
+            <span>Rust + egui 製 VZ Editor 風 2画面ファイラ＆テキストエディタ</span>
+          </div>
+          <span class="arrow">→</span>
+        </a>
+      </div>
 
-    <div class="section-title">Media &amp; Social</div>
-    <div class="links-grid">
-      <a class="link-card" href="https://x.com/TouryuTamane" target="_blank" rel="noopener">
-        <div class="link-info">
-          <strong>𝕏 X（旧Twitter）</strong>
-          <span>日々のつぶやき・工作ログ・開発進捗</span>
-        </div>
-        <span class="arrow">→</span>
-      </a>
-      <a class="link-card" href="https://note.com/touryutamane" target="_blank" rel="noopener">
-        <div class="link-info">
-          <strong>📓 note</strong>
-          <span>毎日更新のエッセイ・思考の記録</span>
-        </div>
-        <span class="arrow">→</span>
-      </a>
-      <a class="link-card" href="https://qiita.com/Tamane" target="_blank" rel="noopener">
-        <div class="link-info">
-          <strong>💻 Qiita</strong>
-          <span>Linux・Ubuntu・Rust・インフラ技術検証記事</span>
-        </div>
-        <span class="arrow">→</span>
-      </a>
-      <a class="link-card" href="https://www.youtube.com/@touryutamane" target="_blank" rel="noopener">
-        <div class="link-info">
-          <strong>🎸 YouTube</strong>
-          <span>アコースティックギター弾き語りカバー</span>
-        </div>
-        <span class="arrow">→</span>
-      </a>
-      <a class="link-card" href="https://github.com/TouryuTamane" target="_blank" rel="noopener">
-        <div class="link-info">
-          <strong>🐙 GitHub</strong>
-          <span>公開リポジトリ・自作ツール一覧</span>
-        </div>
-        <span class="arrow">→</span>
-      </a>
-    </div>
+      <div class="section-title">Media &amp; Social</div>
+      <div class="links-grid">
+        <a class="link-card" href="https://x.com/TouryuTamane" target="_blank" rel="noopener">
+          <div class="link-info">
+            <strong>𝕏 X（旧Twitter）</strong>
+            <span>日々のつぶやき・工作ログ・開発進捗</span>
+          </div>
+          <span class="arrow">→</span>
+        </a>
+        <a class="link-card" href="https://note.com/touryutamane" target="_blank" rel="noopener">
+          <div class="link-info">
+            <strong>📓 note</strong>
+            <span>毎日更新のエッセイ・思考の記録</span>
+          </div>
+          <span class="arrow">→</span>
+        </a>
+        <a class="link-card" href="https://qiita.com/Tamane" target="_blank" rel="noopener">
+          <div class="link-info">
+            <strong>💻 Qiita</strong>
+            <span>Linux・Ubuntu・Rust・インフラ技術検証記事</span>
+          </div>
+          <span class="arrow">→</span>
+        </a>
+        <a class="link-card" href="https://www.youtube.com/@touryutamane" target="_blank" rel="noopener">
+          <div class="link-info">
+            <strong>🎸 YouTube</strong>
+            <span>アコースティックギター弾き語りカバー</span>
+          </div>
+          <span class="arrow">→</span>
+        </a>
+        <a class="link-card" href="https://github.com/TouryuTamane" target="_blank" rel="noopener">
+          <div class="link-info">
+            <strong>🐙 GitHub</strong>
+            <span>公開リポジトリ・自作ツール一覧</span>
+          </div>
+          <span class="arrow">→</span>
+        </a>
+      </div>
+    </main>
 
-    <footer>
+    <footer id="site-footer">
       &copy; 2026 TouryuTamane
     </footer>
   </div>
+
+  <script>
+    (async function () {
+      function isSafeUrl(url) {
+        if (typeof url !== 'string') return false;
+        const trimmed = url.trim();
+        return (
+          trimmed.startsWith('https://') ||
+          trimmed.startsWith('http://') ||
+          trimmed.startsWith('mailto:') ||
+          trimmed.startsWith('/') ||
+          trimmed.startsWith('./')
+        );
+      }
+
+      function renderMultilineText(el, text) {
+        el.textContent = '';
+        const lines = String(text || '').split(/\r?\n/);
+        lines.forEach((line, idx) => {
+          if (idx > 0) el.appendChild(document.createElement('br'));
+          el.appendChild(document.createTextNode(line));
+        });
+      }
+
+      function renderContent(data) {
+        if (!data || typeof data !== 'object') return;
+
+        // Site metadata
+        if (data.site) {
+          if (data.site.title) document.title = data.site.title;
+          const bannerImg = document.getElementById('banner-img');
+          if (bannerImg && data.site.banner && isSafeUrl(data.site.banner)) {
+            bannerImg.src = data.site.banner;
+          }
+          if (bannerImg && data.site.bannerAlt) {
+            bannerImg.alt = data.site.bannerAlt;
+          }
+          const footerEl = document.getElementById('site-footer');
+          if (footerEl && typeof data.site.footer === 'string') {
+            footerEl.textContent = data.site.footer;
+          }
+        }
+
+        // Profile
+        if (data.profile) {
+          const nameEl = document.getElementById('profile-name');
+          const handleEl = document.getElementById('profile-handle');
+          const bioEl = document.getElementById('profile-bio');
+          const tagsEl = document.getElementById('profile-tags');
+          const metaEl = document.getElementById('profile-meta');
+
+          if (nameEl && typeof data.profile.name === 'string') {
+            nameEl.textContent = data.profile.name;
+          }
+          if (handleEl && typeof data.profile.handle === 'string') {
+            handleEl.textContent = data.profile.handle;
+          }
+          if (bioEl && typeof data.profile.bio === 'string') {
+            renderMultilineText(bioEl, data.profile.bio);
+          }
+          if (tagsEl && Array.isArray(data.profile.tags)) {
+            tagsEl.textContent = '';
+            data.profile.tags
+              .filter((t) => typeof t === 'string' && t.trim() !== '')
+              .forEach((tag) => {
+                const span = document.createElement('span');
+                span.className = 'tag';
+                span.textContent = tag.trim();
+                tagsEl.appendChild(span);
+              });
+            tagsEl.style.display = tagsEl.childElementCount > 0 ? '' : 'none';
+          }
+          if (metaEl && Array.isArray(data.profile.meta)) {
+            metaEl.textContent = '';
+            data.profile.meta
+              .filter((m) => typeof m === 'string' && m.trim() !== '')
+              .forEach((item) => {
+                const span = document.createElement('span');
+                span.textContent = item.trim();
+                metaEl.appendChild(span);
+              });
+            metaEl.style.display = metaEl.childElementCount > 0 ? '' : 'none';
+          }
+        }
+
+        // Sections & link cards
+        const sectionsRoot = document.getElementById('sections-root');
+        if (sectionsRoot && Array.isArray(data.sections)) {
+          const frag = document.createDocumentFragment();
+          data.sections.forEach((section) => {
+            if (!section || typeof section !== 'object') return;
+            const titleDiv = document.createElement('div');
+            titleDiv.className = 'section-title';
+            titleDiv.textContent = section.title || '';
+            frag.appendChild(titleDiv);
+
+            const grid = document.createElement('div');
+            grid.className = 'links-grid';
+            const items = Array.isArray(section.items) ? section.items : [];
+            items.forEach((item) => {
+              if (!item || typeof item !== 'object') return;
+              const a = document.createElement('a');
+              a.className = 'link-card';
+              a.href = isSafeUrl(item.url) ? item.url.trim() : '#';
+              a.target = '_blank';
+              a.rel = 'noopener noreferrer';
+
+              const info = document.createElement('div');
+              info.className = 'link-info';
+
+              const strong = document.createElement('strong');
+              strong.textContent = item.title || '';
+              info.appendChild(strong);
+
+              if (item.description) {
+                const desc = document.createElement('span');
+                desc.textContent = item.description;
+                info.appendChild(desc);
+              }
+
+              if (Array.isArray(item.tags)) {
+                const validTags = item.tags.filter((t) => typeof t === 'string' && t.trim() !== '');
+                if (validTags.length > 0) {
+                  const cardTags = document.createElement('div');
+                  cardTags.className = 'card-tags';
+                  validTags.forEach((t) => {
+                    const tagSpan = document.createElement('span');
+                    tagSpan.className = 'card-tag';
+                    tagSpan.textContent = t.trim();
+                    cardTags.appendChild(tagSpan);
+                  });
+                  info.appendChild(cardTags);
+                }
+              }
+
+              const arrow = document.createElement('span');
+              arrow.className = 'arrow';
+              arrow.textContent = '→';
+
+              a.appendChild(info);
+              a.appendChild(arrow);
+              grid.appendChild(a);
+            });
+            frag.appendChild(grid);
+          });
+          sectionsRoot.textContent = '';
+          sectionsRoot.appendChild(frag);
+        }
+      }
+
+      try {
+        const res = await fetch('./content.json', { cache: 'no-cache' });
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        const data = await res.json();
+        renderContent(data);
+      } catch (err) {
+        // Fallback: keep the static HTML already rendered in the DOM
+        console.warn('content.json の読み込みに失敗したためフォールバック表示を使用します:', err);
+      }
+    })();
+  </script>
 </body>
 </html>

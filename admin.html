@@ -1,0 +1,1166 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🐈‍⬛</text></svg>">
+  <title>Touryu Lab 管理画面</title>
+  <style>
+    :root {
+      --bg: #0a0b0e;
+      --card: #15171e;
+      --surface: #1b1e28;
+      --input-bg: #0f1117;
+      --border: #262936;
+      --border-focus: #38bdf8;
+      --text: #f1f3f5;
+      --muted: #9aa0b2;
+      --accent: #38bdf8;
+      --accent-hover: #0ea5e9;
+      --success: #34d399;
+      --success-bg: rgba(52, 211, 153, 0.12);
+      --danger: #f87171;
+      --danger-bg: rgba(248, 113, 113, 0.12);
+      --warning: #fbbf24;
+      --warning-bg: rgba(251, 191, 36, 0.12);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Hiragino Sans", "Noto Sans JP", sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      padding: 16px 14px 104px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container {
+      max-width: 720px;
+      margin: 0 auto;
+    }
+
+    .topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-bottom: 16px;
+      margin-bottom: 18px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .topbar h1 {
+      font-size: 1.25rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .topbar-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px 16px;
+      margin-bottom: 16px;
+    }
+
+    .card-title {
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--accent);
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .help-text {
+      font-size: 0.84rem;
+      color: var(--muted);
+      margin-bottom: 12px;
+    }
+
+    .help-list {
+      font-size: 0.84rem;
+      color: var(--muted);
+      margin: 8px 0 16px 18px;
+    }
+
+    .help-list li {
+      margin-bottom: 4px;
+    }
+
+    .help-list code {
+      background: var(--surface);
+      color: var(--text);
+      padding: 1px 6px;
+      border-radius: 4px;
+      font-size: 0.8rem;
+    }
+
+    .field {
+      margin-bottom: 14px;
+    }
+
+    .field:last-child {
+      margin-bottom: 0;
+    }
+
+    label {
+      display: block;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--muted);
+      margin-bottom: 5px;
+    }
+
+    input[type="text"],
+    input[type="url"],
+    input[type="password"],
+    textarea {
+      width: 100%;
+      background: var(--input-bg);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 0.95rem;
+      font-family: inherit;
+      line-height: 1.5;
+      transition: border-color 0.15s ease;
+    }
+
+    input:focus,
+    textarea:focus {
+      outline: none;
+      border-color: var(--border-focus);
+    }
+
+    textarea {
+      resize: vertical;
+      min-height: 92px;
+    }
+
+    .input-row {
+      display: flex;
+      gap: 8px;
+      align-items: stretch;
+    }
+
+    .input-row input {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      min-height: 40px;
+      padding: 8px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 0.88rem;
+      font-weight: 600;
+      font-family: inherit;
+      cursor: pointer;
+      text-decoration: none;
+      transition: background-color 0.15s ease, border-color 0.15s ease, opacity 0.15s ease;
+      white-space: nowrap;
+    }
+
+    .btn:hover:not(:disabled) {
+      border-color: var(--accent);
+    }
+
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #06131c;
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background: var(--accent-hover);
+      border-color: var(--accent-hover);
+    }
+
+    .btn-danger {
+      color: var(--danger);
+      border-color: rgba(248, 113, 113, 0.35);
+      background: var(--danger-bg);
+    }
+
+    .btn-danger:hover:not(:disabled) {
+      border-color: var(--danger);
+    }
+
+    .btn-sm {
+      min-height: 34px;
+      padding: 5px 10px;
+      font-size: 0.8rem;
+      border-radius: 8px;
+    }
+
+    .btn-icon {
+      min-width: 34px;
+      min-height: 34px;
+      padding: 4px 8px;
+      font-size: 0.85rem;
+    }
+
+    .btn-block {
+      width: 100%;
+    }
+
+    .banner-msg {
+      padding: 12px 14px;
+      border-radius: 12px;
+      font-size: 0.88rem;
+      margin-bottom: 16px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      display: none;
+    }
+
+    .banner-msg.show {
+      display: block;
+    }
+
+    .banner-msg.success {
+      background: var(--success-bg);
+      border-color: rgba(52, 211, 153, 0.4);
+      color: #d1fae5;
+    }
+
+    .banner-msg.error {
+      background: var(--danger-bg);
+      border-color: rgba(248, 113, 113, 0.4);
+      color: #fee2e2;
+    }
+
+    .banner-msg.info {
+      background: rgba(56, 189, 248, 0.12);
+      border-color: rgba(56, 189, 248, 0.35);
+      color: #e0f2fe;
+    }
+
+    .banner-msg a {
+      color: var(--accent);
+      font-weight: 600;
+      text-decoration: underline;
+    }
+
+    .banner-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 8px;
+    }
+
+    .section-box {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+      margin-bottom: 16px;
+    }
+
+    .section-head {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      margin-bottom: 14px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .section-head input {
+      flex: 1 1 220px;
+      font-weight: 700;
+    }
+
+    .section-controls {
+      display: flex;
+      gap: 6px;
+      align-items: center;
+    }
+
+    .item-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      margin-bottom: 12px;
+    }
+
+    .item-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .item-badge {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--muted);
+    }
+
+    .item-controls {
+      display: flex;
+      gap: 6px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+
+    @media (min-width: 600px) {
+      .grid-2 {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    details {
+      margin-top: 12px;
+      border-top: 1px solid var(--border);
+      padding-top: 12px;
+    }
+
+    summary {
+      cursor: pointer;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--muted);
+      user-select: none;
+      margin-bottom: 10px;
+    }
+
+    .sticky-bar {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(15, 17, 23, 0.94);
+      backdrop-filter: blur(10px);
+      border-top: 1px solid var(--border);
+      padding: 12px 14px;
+      z-index: 50;
+    }
+
+    .sticky-inner {
+      max-width: 720px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .dirty-status {
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    .dirty-status.unsaved {
+      color: var(--warning);
+      font-weight: 600;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="topbar">
+      <h1>🐈‍⬛ Touryu Lab 管理画面</h1>
+      <div class="topbar-actions">
+        <a class="btn btn-sm" href="https://touryu.pages.dev/" target="_blank" rel="noopener noreferrer">公開ページを見る ↗</a>
+        <button id="reload-btn" class="btn btn-sm hidden" type="button">再読み込み</button>
+        <button id="logout-btn" class="btn btn-sm btn-danger hidden" type="button">ログアウト</button>
+      </div>
+    </header>
+
+    <div id="status-banner" class="banner-msg" role="status" aria-live="polite"></div>
+
+    <!-- トークン設定画面 -->
+    <section id="auth-section" class="card">
+      <div class="card-title">GitHub 連携設定（初回のみ）</div>
+      <p class="help-text">
+        GitHub の <strong>Fine-grained Personal Access Token</strong> を入力してください。トークンはこのブラウザの <code>localStorage</code> にのみ保存され、外部サーバーには送信されません（GitHub API との通信のみに使用します）。
+      </p>
+      <ul class="help-list">
+        <li>対象リポジトリ: <code>TouryuTamane/touryu</code>（Only select repositories）</li>
+        <li>必要な権限: <code>Repository permissions</code> → <code>Contents: Read and write</code></li>
+      </ul>
+      <div class="field">
+        <label for="token-input">GitHub Personal Access Token</label>
+        <div class="input-row">
+          <input id="token-input" type="password" placeholder="github_pat_..." autocomplete="off" spellcheck="false">
+          <button id="toggle-token-btn" class="btn" type="button">表示</button>
+        </div>
+      </div>
+      <button id="save-token-btn" class="btn btn-primary btn-block" type="button">トークンを保存して読み込む</button>
+    </section>
+
+    <!-- コンテンツ編集画面 -->
+    <div id="editor-section" class="hidden">
+      <section class="card">
+        <div class="card-title">プロフィール基本情報</div>
+        <div class="grid-2">
+          <div class="field">
+            <label for="profile-name">表示名</label>
+            <input id="profile-name" type="text" placeholder="桃琉 珠猫（とうりゅう たまね）">
+          </div>
+          <div class="field">
+            <label for="profile-handle">サブタイトル / ハンドル</label>
+            <input id="profile-handle" type="text" placeholder="@TouryuTamane">
+          </div>
+        </div>
+        <div class="field">
+          <label for="profile-bio">自己紹介テキスト（改行がそのまま反映されます）</label>
+          <textarea id="profile-bio" rows="4"></textarea>
+        </div>
+        <div class="field">
+          <label for="profile-tags">プロフィールタグ（カンマ区切り）</label>
+          <input id="profile-tags" type="text" placeholder="#GID, #MtF, #LGBT">
+        </div>
+        <div class="field">
+          <label for="profile-meta">メタ情報（1行につき1項目）</label>
+          <textarea id="profile-meta" rows="2" placeholder="📍 名古屋市&#10;🎂 8月30日"></textarea>
+        </div>
+
+        <details>
+          <summary>サイト詳細設定（ページタイトル・バナー・フッター）</summary>
+          <div class="field">
+            <label for="site-title">ブラウザタブのタイトル</label>
+            <input id="site-title" type="text">
+          </div>
+          <div class="grid-2">
+            <div class="field">
+              <label for="site-banner">バナー画像パス</label>
+              <input id="site-banner" type="text" placeholder="./banner.jpg">
+            </div>
+            <div class="field">
+              <label for="site-banner-alt">バナー代替テキスト</label>
+              <input id="site-banner-alt" type="text">
+            </div>
+          </div>
+          <div class="field">
+            <label for="site-footer">フッター表記</label>
+            <input id="site-footer" type="text" placeholder="© 2026 TouryuTamane">
+          </div>
+        </details>
+      </section>
+
+      <div id="sections-container"></div>
+
+      <div class="field" style="margin-bottom: 18px;">
+        <button id="add-section-btn" class="btn btn-block" type="button">+ 新しいセクションを追加</button>
+      </div>
+
+      <section class="card">
+        <div class="card-title">公開設定</div>
+        <div class="field">
+          <label for="commit-message">コミットメッセージ（任意）</label>
+          <input id="commit-message" type="text" placeholder="Update content.json via admin panel">
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <!-- 下部固定の保存バー -->
+  <div id="sticky-bar" class="sticky-bar hidden">
+    <div class="sticky-inner">
+      <div id="dirty-status" class="dirty-status">最新の状態です</div>
+      <button id="publish-btn" class="btn btn-primary" type="button">保存して公開</button>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const REPO_OWNER = 'TouryuTamane';
+      const REPO_NAME = 'touryu';
+      const FILE_PATH = 'content.json';
+      const BRANCH = 'main';
+      const PUBLIC_URL = 'https://touryu.pages.dev/';
+      const TOKEN_KEY = 'touryu_admin_github_token';
+      const API_URL = `https://api.github.com/repos/${REPO_OWNER}/${REPO_NAME}/contents/${FILE_PATH}`;
+
+      let currentSha = null;
+      let contentData = null;
+      let isDirty = false;
+      let isBusy = false;
+
+      // DOM elements
+      const statusBanner = document.getElementById('status-banner');
+      const authSection = document.getElementById('auth-section');
+      const editorSection = document.getElementById('editor-section');
+      const stickyBar = document.getElementById('sticky-bar');
+      const reloadBtn = document.getElementById('reload-btn');
+      const logoutBtn = document.getElementById('logout-btn');
+      const tokenInput = document.getElementById('token-input');
+      const toggleTokenBtn = document.getElementById('toggle-token-btn');
+      const saveTokenBtn = document.getElementById('save-token-btn');
+      const publishBtn = document.getElementById('publish-btn');
+      const dirtyStatus = document.getElementById('dirty-status');
+      const sectionsContainer = document.getElementById('sections-container');
+      const addSectionBtn = document.getElementById('add-section-btn');
+
+      const profileNameEl = document.getElementById('profile-name');
+      const profileHandleEl = document.getElementById('profile-handle');
+      const profileBioEl = document.getElementById('profile-bio');
+      const profileTagsEl = document.getElementById('profile-tags');
+      const profileMetaEl = document.getElementById('profile-meta');
+      const siteTitleEl = document.getElementById('site-title');
+      const siteBannerEl = document.getElementById('site-banner');
+      const siteBannerAltEl = document.getElementById('site-banner-alt');
+      const siteFooterEl = document.getElementById('site-footer');
+      const commitMessageEl = document.getElementById('commit-message');
+
+      // UTF-8 safe Base64 helpers
+      function decodeBase64Utf8(base64) {
+        const clean = base64.replace(/\s/g, '');
+        const binary = atob(clean);
+        const bytes = new Uint8Array(binary.length);
+        for (let i = 0; i < binary.length; i++) {
+          bytes[i] = binary.charCodeAt(i);
+        }
+        return new TextDecoder('utf-8').decode(bytes);
+      }
+
+      function encodeBase64Utf8(str) {
+        const bytes = new TextEncoder().encode(str);
+        let binary = '';
+        const chunkSize = 0x8000;
+        for (let i = 0; i < bytes.length; i += chunkSize) {
+          binary += String.fromCharCode.apply(null, bytes.subarray(i, i + chunkSize));
+        }
+        return btoa(binary);
+      }
+
+      function getToken() {
+        return localStorage.getItem(TOKEN_KEY) || '';
+      }
+
+      function setDirty(dirty) {
+        isDirty = dirty;
+        if (dirty) {
+          dirtyStatus.textContent = '未保存の変更があります';
+          dirtyStatus.className = 'dirty-status unsaved';
+        } else {
+          dirtyStatus.textContent = '最新の状態です';
+          dirtyStatus.className = 'dirty-status';
+        }
+      }
+
+      function showStatus(type, message, links) {
+        statusBanner.className = `banner-msg show ${type}`;
+        statusBanner.textContent = '';
+        const msgEl = document.createElement('div');
+        msgEl.textContent = message;
+        statusBanner.appendChild(msgEl);
+
+        if (Array.isArray(links) && links.length > 0) {
+          const linkRow = document.createElement('div');
+          linkRow.className = 'banner-links';
+          links.forEach(({ label, href }) => {
+            const a = document.createElement('a');
+            a.href = href;
+            a.target = '_blank';
+            a.rel = 'noopener noreferrer';
+            a.textContent = label;
+            linkRow.appendChild(a);
+          });
+          statusBanner.appendChild(linkRow);
+        }
+      }
+
+      function clearStatus() {
+        statusBanner.className = 'banner-msg';
+        statusBanner.textContent = '';
+      }
+
+      function setBusy(busy, label) {
+        isBusy = busy;
+        saveTokenBtn.disabled = busy;
+        publishBtn.disabled = busy;
+        reloadBtn.disabled = busy;
+        logoutBtn.disabled = busy;
+        if (label) {
+          publishBtn.textContent = label;
+        } else {
+          publishBtn.textContent = '保存して公開';
+        }
+      }
+
+      function parseCommaList(str) {
+        return String(str || '')
+          .split(/[,、\n]/)
+          .map((s) => s.trim())
+          .filter(Boolean);
+      }
+
+      function parseLineList(str) {
+        return String(str || '')
+          .split(/\r?\n/)
+          .map((s) => s.trim())
+          .filter(Boolean);
+      }
+
+      function normalizeData(raw) {
+        const data = raw && typeof raw === 'object' ? raw : {};
+        return {
+          site: {
+            title: data.site?.title ?? '桃琉珠猫（とうりゅう たまね） | Touryu Lab',
+            banner: data.site?.banner ?? './banner.jpg',
+            bannerAlt: data.site?.bannerAlt ?? 'TouryuTamane バナーイラスト',
+            footer: data.site?.footer ?? '© 2026 TouryuTamane'
+          },
+          profile: {
+            name: data.profile?.name ?? '',
+            handle: data.profile?.handle ?? '',
+            bio: data.profile?.bio ?? '',
+            tags: Array.isArray(data.profile?.tags) ? data.profile.tags.map(String) : [],
+            meta: Array.isArray(data.profile?.meta) ? data.profile.meta.map(String) : []
+          },
+          sections: Array.isArray(data.sections)
+            ? data.sections.map((sec) => ({
+                title: sec?.title ?? '',
+                items: Array.isArray(sec?.items)
+                  ? sec.items.map((item) => ({
+                      title: item?.title ?? '',
+                      description: item?.description ?? '',
+                      url: item?.url ?? '',
+                      tags: Array.isArray(item?.tags) ? item.tags.map(String) : []
+                    }))
+                  : []
+              }))
+            : []
+        };
+      }
+
+      function populateProfileForm() {
+        profileNameEl.value = contentData.profile.name;
+        profileHandleEl.value = contentData.profile.handle;
+        profileBioEl.value = contentData.profile.bio;
+        profileTagsEl.value = contentData.profile.tags.join(', ');
+        profileMetaEl.value = contentData.profile.meta.join('\n');
+
+        siteTitleEl.value = contentData.site.title;
+        siteBannerEl.value = contentData.site.banner;
+        siteBannerAltEl.value = contentData.site.bannerAlt;
+        siteFooterEl.value = contentData.site.footer;
+      }
+
+      function syncProfileFromForm() {
+        if (!contentData) return;
+        contentData.profile.name = profileNameEl.value;
+        contentData.profile.handle = profileHandleEl.value;
+        contentData.profile.bio = profileBioEl.value;
+        contentData.profile.tags = parseCommaList(profileTagsEl.value);
+        contentData.profile.meta = parseLineList(profileMetaEl.value);
+
+        contentData.site.title = siteTitleEl.value;
+        contentData.site.banner = siteBannerEl.value;
+        contentData.site.bannerAlt = siteBannerAltEl.value;
+        contentData.site.footer = siteFooterEl.value;
+      }
+
+      function renderSections() {
+        sectionsContainer.textContent = '';
+
+        contentData.sections.forEach((section, secIdx) => {
+          const secBox = document.createElement('section');
+          secBox.className = 'section-box';
+
+          // Section header
+          const secHead = document.createElement('div');
+          secHead.className = 'section-head';
+
+          const secTitleInput = document.createElement('input');
+          secTitleInput.type = 'text';
+          secTitleInput.value = section.title;
+          secTitleInput.placeholder = 'セクション名（例: Apps & Games）';
+          secTitleInput.setAttribute('aria-label', 'セクション名');
+          secTitleInput.addEventListener('input', (e) => {
+            section.title = e.target.value;
+            setDirty(true);
+          });
+
+          const secControls = document.createElement('div');
+          secControls.className = 'section-controls';
+
+          const secUpBtn = document.createElement('button');
+          secUpBtn.type = 'button';
+          secUpBtn.className = 'btn btn-icon';
+          secUpBtn.textContent = '↑';
+          secUpBtn.title = 'セクションを上に移動';
+          secUpBtn.disabled = secIdx === 0;
+          secUpBtn.addEventListener('click', () => {
+            if (secIdx === 0) return;
+            const tmp = contentData.sections[secIdx - 1];
+            contentData.sections[secIdx - 1] = contentData.sections[secIdx];
+            contentData.sections[secIdx] = tmp;
+            setDirty(true);
+            renderSections();
+          });
+
+          const secDownBtn = document.createElement('button');
+          secDownBtn.type = 'button';
+          secDownBtn.className = 'btn btn-icon';
+          secDownBtn.textContent = '↓';
+          secDownBtn.title = 'セクションを下に移動';
+          secDownBtn.disabled = secIdx === contentData.sections.length - 1;
+          secDownBtn.addEventListener('click', () => {
+            if (secIdx >= contentData.sections.length - 1) return;
+            const tmp = contentData.sections[secIdx + 1];
+            contentData.sections[secIdx + 1] = contentData.sections[secIdx];
+            contentData.sections[secIdx] = tmp;
+            setDirty(true);
+            renderSections();
+          });
+
+          const secDelBtn = document.createElement('button');
+          secDelBtn.type = 'button';
+          secDelBtn.className = 'btn btn-sm btn-danger';
+          secDelBtn.textContent = '削除';
+          secDelBtn.addEventListener('click', () => {
+            if (section.items.length > 0 && !confirm(`セクション「${section.title || '無題'}」と中のカード ${section.items.length} 件を削除しますか？`)) {
+              return;
+            }
+            contentData.sections.splice(secIdx, 1);
+            setDirty(true);
+            renderSections();
+          });
+
+          secControls.appendChild(secUpBtn);
+          secControls.appendChild(secDownBtn);
+          secControls.appendChild(secDelBtn);
+
+          secHead.appendChild(secTitleInput);
+          secHead.appendChild(secControls);
+          secBox.appendChild(secHead);
+
+          // Items in section
+          section.items.forEach((item, itemIdx) => {
+            const itemBox = document.createElement('div');
+            itemBox.className = 'item-box';
+
+            const itemHead = document.createElement('div');
+            itemHead.className = 'item-head';
+
+            const badge = document.createElement('span');
+            badge.className = 'item-badge';
+            badge.textContent = `カード #${itemIdx + 1}`;
+
+            const itemControls = document.createElement('div');
+            itemControls.className = 'item-controls';
+
+            const upBtn = document.createElement('button');
+            upBtn.type = 'button';
+            upBtn.className = 'btn btn-icon';
+            upBtn.textContent = '↑';
+            upBtn.title = '上に移動';
+            upBtn.disabled = itemIdx === 0;
+            upBtn.addEventListener('click', () => {
+              if (itemIdx === 0) return;
+              const tmp = section.items[itemIdx - 1];
+              section.items[itemIdx - 1] = section.items[itemIdx];
+              section.items[itemIdx] = tmp;
+              setDirty(true);
+              renderSections();
+            });
+
+            const downBtn = document.createElement('button');
+            downBtn.type = 'button';
+            downBtn.className = 'btn btn-icon';
+            downBtn.textContent = '↓';
+            downBtn.title = '下に移動';
+            downBtn.disabled = itemIdx === section.items.length - 1;
+            downBtn.addEventListener('click', () => {
+              if (itemIdx >= section.items.length - 1) return;
+              const tmp = section.items[itemIdx + 1];
+              section.items[itemIdx + 1] = section.items[itemIdx];
+              section.items[itemIdx] = tmp;
+              setDirty(true);
+              renderSections();
+            });
+
+            const delBtn = document.createElement('button');
+            delBtn.type = 'button';
+            delBtn.className = 'btn btn-sm btn-danger';
+            delBtn.textContent = '削除';
+            delBtn.addEventListener('click', () => {
+              section.items.splice(itemIdx, 1);
+              setDirty(true);
+              renderSections();
+            });
+
+            itemControls.appendChild(upBtn);
+            itemControls.appendChild(downBtn);
+            itemControls.appendChild(delBtn);
+
+            itemHead.appendChild(badge);
+            itemHead.appendChild(itemControls);
+            itemBox.appendChild(itemHead);
+
+            // Title & URL
+            const row1 = document.createElement('div');
+            row1.className = 'grid-2';
+
+            const titleField = document.createElement('div');
+            titleField.className = 'field';
+            const titleLabel = document.createElement('label');
+            titleLabel.textContent = 'タイトル';
+            const titleInput = document.createElement('input');
+            titleInput.type = 'text';
+            titleInput.value = item.title;
+            titleInput.placeholder = '👾 アプリ・リンク名';
+            titleInput.addEventListener('input', (e) => {
+              item.title = e.target.value;
+              setDirty(true);
+            });
+            titleField.appendChild(titleLabel);
+            titleField.appendChild(titleInput);
+
+            const urlField = document.createElement('div');
+            urlField.className = 'field';
+            const urlLabel = document.createElement('label');
+            urlLabel.textContent = 'URL';
+            const urlInput = document.createElement('input');
+            urlInput.type = 'url';
+            urlInput.value = item.url;
+            urlInput.placeholder = 'https://...';
+            urlInput.addEventListener('input', (e) => {
+              item.url = e.target.value;
+              setDirty(true);
+            });
+            urlField.appendChild(urlLabel);
+            urlField.appendChild(urlInput);
+
+            row1.appendChild(titleField);
+            row1.appendChild(urlField);
+            itemBox.appendChild(row1);
+
+            // Description
+            const descField = document.createElement('div');
+            descField.className = 'field';
+            descField.style.marginTop = '10px';
+            const descLabel = document.createElement('label');
+            descLabel.textContent = '説明文';
+            const descInput = document.createElement('input');
+            descInput.type = 'text';
+            descInput.value = item.description;
+            descInput.placeholder = '簡単な紹介文';
+            descInput.addEventListener('input', (e) => {
+              item.description = e.target.value;
+              setDirty(true);
+            });
+            descField.appendChild(descLabel);
+            descField.appendChild(descInput);
+            itemBox.appendChild(descField);
+
+            // Optional tags
+            const tagsField = document.createElement('div');
+            tagsField.className = 'field';
+            tagsField.style.marginTop = '10px';
+            const tagsLabel = document.createElement('label');
+            tagsLabel.textContent = 'タグ（任意・カンマ区切り）';
+            const tagsInput = document.createElement('input');
+            tagsInput.type = 'text';
+            tagsInput.value = (item.tags || []).join(', ');
+            tagsInput.placeholder = 'Rust, PWA, Game';
+            tagsInput.addEventListener('input', (e) => {
+              item.tags = parseCommaList(e.target.value);
+              setDirty(true);
+            });
+            tagsField.appendChild(tagsLabel);
+            tagsField.appendChild(tagsInput);
+            itemBox.appendChild(tagsField);
+
+            secBox.appendChild(itemBox);
+          });
+
+          const addItemBtn = document.createElement('button');
+          addItemBtn.type = 'button';
+          addItemBtn.className = 'btn btn-sm btn-block';
+          addItemBtn.textContent = '+ このセクションにカードを追加';
+          addItemBtn.addEventListener('click', () => {
+            section.items.push({ title: '', description: '', url: '', tags: [] });
+            setDirty(true);
+            renderSections();
+          });
+          secBox.appendChild(addItemBtn);
+
+          sectionsContainer.appendChild(secBox);
+        });
+      }
+
+      function showAuthView() {
+        authSection.classList.remove('hidden');
+        editorSection.classList.add('hidden');
+        stickyBar.classList.add('hidden');
+        reloadBtn.classList.add('hidden');
+        logoutBtn.classList.add('hidden');
+      }
+
+      function showEditorView() {
+        authSection.classList.add('hidden');
+        editorSection.classList.remove('hidden');
+        stickyBar.classList.remove('hidden');
+        reloadBtn.classList.remove('hidden');
+        logoutBtn.classList.remove('hidden');
+      }
+
+      async function loadFromGitHub() {
+        const token = getToken();
+        if (!token) {
+          showAuthView();
+          return;
+        }
+
+        setBusy(true, '読み込み中...');
+        showStatus('info', 'GitHub から content.json を読み込んでいます...');
+
+        try {
+          const res = await fetch(`${API_URL}?ref=${encodeURIComponent(BRANCH)}&_=${Date.now()}`, {
+            method: 'GET',
+            headers: {
+              'Authorization': `Bearer ${token}`,
+              'Accept': 'application/vnd.github+json',
+              'X-GitHub-Api-Version': '2022-11-28'
+            },
+            cache: 'no-store'
+          });
+
+          if (res.status === 401) {
+            throw new Error('認証に失敗しました（401）。トークンが正しいか、期限切れでないか確認してください。');
+          }
+          if (res.status === 403) {
+            throw new Error('アクセス権限がありません（403）。リポジトリ TouryuTamane/touryu の Contents: Read and write 権限を確認してください。');
+          }
+          if (res.status === 404) {
+            throw new Error('content.json が見つかりません（404）。リポジトリまたはブランチ設定を確認してください。');
+          }
+          if (!res.ok) {
+            const errBody = await res.json().catch(() => ({}));
+            throw new Error(`読み込みに失敗しました（HTTP ${res.status}）: ${errBody.message || ''}`);
+          }
+
+          const fileObj = await res.json();
+          const decoded = decodeBase64Utf8(fileObj.content || '');
+          const parsed = JSON.parse(decoded);
+
+          currentSha = fileObj.sha;
+          contentData = normalizeData(parsed);
+
+          populateProfileForm();
+          renderSections();
+          showEditorView();
+          setDirty(false);
+          clearStatus();
+        } catch (err) {
+          showStatus('error', err.message || '読み込み中にエラーが発生しました。');
+          if (!contentData) {
+            showAuthView();
+          }
+        } finally {
+          setBusy(false);
+        }
+      }
+
+      async function publishToGitHub() {
+        const token = getToken();
+        if (!token) {
+          showStatus('error', 'トークンが設定されていません。再ログインしてください。');
+          showAuthView();
+          return;
+        }
+
+        syncProfileFromForm();
+
+        const jsonString = JSON.stringify(contentData, null, 2) + '\n';
+        const encodedContent = encodeBase64Utf8(jsonString);
+        const message = commitMessageEl.value.trim() || 'Update content.json via admin panel';
+
+        setBusy(true, '公開中...');
+        showStatus('info', 'GitHub にコミット・プッシュしています...');
+
+        try {
+          const payload = {
+            message,
+            content: encodedContent,
+            branch: BRANCH
+          };
+          if (currentSha) {
+            payload.sha = currentSha;
+          }
+
+          const res = await fetch(API_URL, {
+            method: 'PUT',
+            headers: {
+              'Authorization': `Bearer ${token}`,
+              'Accept': 'application/vnd.github+json',
+              'Content-Type': 'application/json',
+              'X-GitHub-Api-Version': '2022-11-28'
+            },
+            body: JSON.stringify(payload)
+          });
+
+          const resData = await res.json().catch(() => ({}));
+
+          if (res.status === 401) {
+            throw new Error('認証に失敗しました（401）。トークンを再確認してください。');
+          }
+          if (res.status === 403) {
+            throw new Error('書き込み権限がありません（403）。Fine-grained PAT の Contents 権限を「Read and write」に設定してください。');
+          }
+          if (res.status === 409) {
+            throw new Error('他の場所で content.json が更新されています（409 競合）。右上の「再読み込み」で最新データを取得してから再度保存してください。');
+          }
+          if (!res.ok) {
+            throw new Error(`保存に失敗しました（HTTP ${res.status}）: ${resData.message || ''}`);
+          }
+
+          if (resData.content && resData.content.sha) {
+            currentSha = resData.content.sha;
+          }
+
+          commitMessageEl.value = '';
+          setDirty(false);
+
+          const links = [
+            { label: '公開サイトを確認する (touryu.pages.dev) ↗', href: PUBLIC_URL }
+          ];
+          if (resData.commit && resData.commit.html_url) {
+            links.push({ label: 'GitHub コミットを見る ↗', href: resData.commit.html_url });
+          }
+
+          showStatus(
+            'success',
+            '保存して GitHub へプッシュしました！Cloudflare Pages へ自動デプロイされます（反映まで約30〜60秒ほどかかります）。',
+            links
+          );
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        } catch (err) {
+          showStatus('error', err.message || '保存中にエラーが発生しました。');
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        } finally {
+          setBusy(false);
+        }
+      }
+
+      // Event listeners
+      toggleTokenBtn.addEventListener('click', () => {
+        const isPassword = tokenInput.type === 'password';
+        tokenInput.type = isPassword ? 'text' : 'password';
+        toggleTokenBtn.textContent = isPassword ? '隠す' : '表示';
+      });
+
+      saveTokenBtn.addEventListener('click', () => {
+        const token = tokenInput.value.trim();
+        if (!token) {
+          showStatus('error', 'GitHub トークンを入力してください。');
+          return;
+        }
+        localStorage.setItem(TOKEN_KEY, token);
+        tokenInput.value = '';
+        loadFromGitHub();
+      });
+
+      tokenInput.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') {
+          e.preventDefault();
+          saveTokenBtn.click();
+        }
+      });
+
+      reloadBtn.addEventListener('click', () => {
+        if (isDirty && !confirm('未保存の変更があります。破棄して最新データを読み込みますか？')) {
+          return;
+        }
+        loadFromGitHub();
+      });
+
+      logoutBtn.addEventListener('click', () => {
+        if (isDirty && !confirm('未保存の変更があります。トークンを削除してログアウトしますか？')) {
+          return;
+        }
+        localStorage.removeItem(TOKEN_KEY);
+        currentSha = null;
+        contentData = null;
+        setDirty(false);
+        showAuthView();
+        showStatus('info', 'ログアウトしました（ブラウザからトークンを削除しました）。');
+      });
+
+      [
+        profileNameEl,
+        profileHandleEl,
+        profileBioEl,
+        profileTagsEl,
+        profileMetaEl,
+        siteTitleEl,
+        siteBannerEl,
+        siteBannerAltEl,
+        siteFooterEl
+      ].forEach((el) => {
+        el.addEventListener('input', () => setDirty(true));
+      });
+
+      addSectionBtn.addEventListener('click', () => {
+        contentData.sections.push({
+          title: '新しいセクション',
+          items: [{ title: '', description: '', url: '', tags: [] }]
+        });
+        setDirty(true);
+        renderSections();
+      });
+
+      publishBtn.addEventListener('click', publishToGitHub);
+
+      window.addEventListener('beforeunload', (e) => {
+        if (isDirty) {
+          e.preventDefault();
+          e.returnValue = '';
+        }
+      });
+
+      // Initial load
+      if (getToken()) {
+        loadFromGitHub();
+      } else {
+        showAuthView();
+      }
+    })();
+  </script>
+</body>
+</html>

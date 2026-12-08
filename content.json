@@ -1,0 +1,82 @@
+{
+  "site": {
+    "title": "桃琉珠猫（とうりゅう たまね） | Touryu Lab",
+    "banner": "./banner.jpg",
+    "bannerAlt": "TouryuTamane バナーイラスト",
+    "footer": "© 2026 TouryuTamane"
+  },
+  "profile": {
+    "name": "桃琉 珠猫（とうりゅう たまね）",
+    "handle": "@TouryuTamane",
+    "bio": "♀⚥、認知症対応グループホーム、訪問介護、重度訪問介護、高齢者デイサービス、障害者グルホ、小規模多機能、今はグループホームで仕事をしてます。\nアコギ弾き語り。カラオケ。時々SMチック…\n休日は Linux・Rust での個人開発や電子工作（Raspberry Pi / Proxmox）を楽しんでいます。",
+    "tags": [
+      "#GID",
+      "#MtF",
+      "#LGBT",
+      "#TG",
+      "#TS",
+      "#S女",
+      "#M女",
+      "#共感覚",
+      "#ADHD"
+    ],
+    "meta": [
+      "📍 名古屋市",
+      "🎂 8月30日"
+    ]
+  },
+  "sections": [
+    {
+      "title": "Apps & Games（Touryu Series）",
+      "items": [
+        {
+          "title": "👾 SPACE INVADERS ARCADE",
+          "description": "ネオン・レトロ風ブラウザインベーダー（PWA対応）",
+          "url": "https://touryu-invader.pages.dev/",
+          "tags": []
+        },
+        {
+          "title": "📝 LZ Editor",
+          "description": "Rust + egui 製 VZ Editor 風 2画面ファイラ＆テキストエディタ",
+          "url": "https://github.com/TouryuTamane/lz-editor",
+          "tags": []
+        }
+      ]
+    },
+    {
+      "title": "Media & Social",
+      "items": [
+        {
+          "title": "𝕏 X（旧Twitter）",
+          "description": "日々のつぶやき・工作ログ・開発進捗",
+          "url": "https://x.com/TouryuTamane",
+          "tags": []
+        },
+        {
+          "title": "📓 note",
+          "description": "毎日更新のエッセイ・思考の記録",
+          "url": "https://note.com/touryutamane",
+          "tags": []
+        },
+        {
+          "title": "💻 Qiita",
+          "description": "Linux・Ubuntu・Rust・インフラ技術検証記事",
+          "url": "https://qiita.com/Tamane",
+          "tags": []
+        },
+        {
+          "title": "🎸 YouTube",
+          "description": "アコースティックギター弾き語りカバー",
+          "url": "https://www.youtube.com/@touryutamane",
+          "tags": []
+        },
+        {
+          "title": "🐙 GitHub",
+          "description": "公開リポジトリ・自作ツール一覧",
+          "url": "https://github.com/TouryuTamane",
+          "tags": []
+        }
+      ]
+    }
+  ]
+}
