@@ -395,6 +395,375 @@
     .hidden {
       display: none !important;
     }
+
+    /* モード切替タブ */
+    .mode-tabs {
+      display: flex;
+      gap: 6px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 5px;
+      margin-bottom: 16px;
+    }
+
+    .mode-tab {
+      flex: 1;
+      min-height: 38px;
+      border: 1px solid transparent;
+      border-radius: 9px;
+      background: transparent;
+      color: var(--muted);
+      font-size: 0.88rem;
+      font-weight: 700;
+      font-family: inherit;
+      cursor: pointer;
+      transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .mode-tab:hover:not(.active) {
+      color: var(--text);
+      background: rgba(255, 255, 255, 0.03);
+    }
+
+    .mode-tab.active {
+      background: var(--accent);
+      color: #06131c;
+    }
+
+    /* バナー画像アップロード */
+    .banner-upload-box {
+      margin-bottom: 14px;
+      padding: 12px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+    }
+
+    .banner-thumb-wrap {
+      width: 100%;
+      border-radius: 10px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background: var(--input-bg);
+      margin-bottom: 10px;
+    }
+
+    .banner-thumb-wrap img {
+      width: 100%;
+      height: auto;
+      max-height: 220px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .banner-dropzone {
+      position: relative;
+      border: 2px dashed var(--border);
+      border-radius: 10px;
+      padding: 16px 12px;
+      text-align: center;
+      background: var(--input-bg);
+      color: var(--muted);
+      font-size: 0.84rem;
+      cursor: pointer;
+      transition: border-color 0.15s ease, background-color 0.15s ease, color 0.15s ease;
+    }
+
+    .banner-dropzone:hover,
+    .banner-dropzone.dragover {
+      border-color: var(--accent);
+      background: rgba(56, 189, 248, 0.08);
+      color: var(--text);
+    }
+
+    .banner-dropzone strong {
+      color: var(--accent);
+      display: block;
+      margin-bottom: 4px;
+      font-size: 0.88rem;
+    }
+
+    .banner-meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .banner-meta-info {
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    .banner-meta-info.pending {
+      color: var(--warning);
+      font-weight: 600;
+    }
+
+    /* 下書きカード＆トグルスイッチ */
+    .item-box {
+      transition: opacity 0.15s ease, border-color 0.15s ease;
+    }
+
+    .item-box.is-draft {
+      opacity: 0.68;
+      border-style: dashed;
+      border-color: rgba(251, 191, 36, 0.45);
+    }
+
+    .item-head {
+      flex-wrap: wrap;
+    }
+
+    .item-badge-wrap {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .draft-pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      background: var(--warning-bg);
+      color: var(--warning);
+      border: 1px solid rgba(251, 191, 36, 0.4);
+    }
+
+    .item-controls {
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .draft-switch {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      min-height: 34px;
+      padding: 4px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--input-bg);
+      color: var(--text);
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+      user-select: none;
+      margin-bottom: 0;
+    }
+
+    .draft-switch:hover {
+      border-color: var(--accent);
+    }
+
+    .draft-switch input {
+      appearance: none;
+      -webkit-appearance: none;
+      width: 30px;
+      height: 17px;
+      border-radius: 999px;
+      background: var(--success);
+      position: relative;
+      cursor: pointer;
+      transition: background-color 0.15s ease;
+      flex-shrink: 0;
+    }
+
+    .draft-switch input::after {
+      content: '';
+      position: absolute;
+      top: 2px;
+      left: 15px;
+      width: 13px;
+      height: 13px;
+      border-radius: 50%;
+      background: #06131c;
+      transition: left 0.15s ease;
+    }
+
+    .draft-switch input:checked {
+      background: var(--warning);
+    }
+
+    .draft-switch input:checked::after {
+      left: 2px;
+    }
+
+    /* リアルタイムプレビュー（index.html 再現） */
+    .preview-notice {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: rgba(56, 189, 248, 0.1);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      border-radius: 12px;
+      padding: 10px 14px;
+      margin-bottom: 16px;
+      font-size: 0.82rem;
+      color: #e0f2fe;
+    }
+
+    .preview-frame {
+      background: #0a0b0e;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 0 16px 40px;
+      overflow: hidden;
+    }
+
+    .pv-container {
+      max-width: 600px;
+      margin: 0 auto;
+      line-height: 1.65;
+    }
+
+    .pv-banner {
+      width: 100%;
+      border-bottom: 1px solid #262936;
+      border-radius: 0 0 16px 16px;
+      overflow: hidden;
+      background-color: #15171e;
+    }
+
+    .pv-banner img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .pv-profile-header {
+      padding: 20px 4px 16px;
+    }
+
+    .pv-name {
+      font-size: 1.45rem;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+    }
+
+    .pv-handle {
+      color: #9aa0b2;
+      font-size: 0.9rem;
+      margin-bottom: 12px;
+    }
+
+    .pv-bio {
+      font-size: 0.95rem;
+      margin-bottom: 12px;
+    }
+
+    .pv-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 14px;
+    }
+
+    .pv-tag {
+      background: #1e222d;
+      color: #38bdf8;
+      font-size: 0.8rem;
+      padding: 3px 10px;
+      border-radius: 999px;
+      border: 1px solid #262936;
+    }
+
+    .pv-meta {
+      color: #9aa0b2;
+      font-size: 0.85rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    .pv-section-title {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: #9aa0b2;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin: 26px 0 12px;
+      padding-left: 4px;
+    }
+
+    .pv-links-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .pv-link-card {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: #15171e;
+      border: 1px solid #262936;
+      border-radius: 12px;
+      padding: 14px 16px;
+      text-decoration: none;
+      color: #f1f3f5;
+      transition: transform 0.15s ease, border-color 0.15s ease;
+    }
+
+    .pv-link-card:hover {
+      transform: translateY(-2px);
+      border-color: #38bdf8;
+    }
+
+    .pv-link-info {
+      min-width: 0;
+      padding-right: 12px;
+    }
+
+    .pv-link-info strong {
+      display: block;
+      font-size: 1rem;
+    }
+
+    .pv-link-info span {
+      display: block;
+      font-size: 0.82rem;
+      color: #9aa0b2;
+      margin-top: 2px;
+    }
+
+    .pv-card-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
+      margin-top: 6px;
+    }
+
+    .pv-card-tag {
+      background: #1e222d;
+      color: #38bdf8;
+      font-size: 0.72rem;
+      padding: 1px 8px;
+      border-radius: 999px;
+      border: 1px solid #262936;
+    }
+
+    .pv-arrow {
+      color: #9aa0b2;
+      font-size: 1.1rem;
+      flex-shrink: 0;
+    }
+
+    .pv-footer {
+      text-align: center;
+      color: #9aa0b2;
+      font-size: 0.8rem;
+      margin-top: 40px;
+    }
   </style>
 </head>
 <body>
@@ -403,6 +772,9 @@
       <h1>🐈‍⬛ Touryu Lab 管理画面</h1>
       <div class="topbar-actions">
         <a class="btn btn-sm" href="https://touryu.pages.dev/" target="_blank" rel="noopener noreferrer">公開ページを見る ↗</a>
+        <button id="backup-btn" class="btn btn-sm hidden" type="button">JSONバックアップ</button>
+        <button id="restore-btn" class="btn btn-sm hidden" type="button">JSONから復元</button>
+        <input id="restore-file-input" type="file" accept=".json,application/json" class="hidden">
         <button id="reload-btn" class="btn btn-sm hidden" type="button">再読み込み</button>
         <button id="logout-btn" class="btn btn-sm btn-danger hidden" type="button">ログアウト</button>
       </div>
@@ -432,67 +804,100 @@
 
     <!-- コンテンツ編集画面 -->
     <div id="editor-section" class="hidden">
-      <section class="card">
-        <div class="card-title">プロフィール基本情報</div>
-        <div class="grid-2">
-          <div class="field">
-            <label for="profile-name">表示名</label>
-            <input id="profile-name" type="text" placeholder="桃琉 珠猫（とうりゅう たまね）">
-          </div>
-          <div class="field">
-            <label for="profile-handle">サブタイトル / ハンドル</label>
-            <input id="profile-handle" type="text" placeholder="@TouryuTamane">
-          </div>
-        </div>
-        <div class="field">
-          <label for="profile-bio">自己紹介テキスト（改行がそのまま反映されます）</label>
-          <textarea id="profile-bio" rows="4"></textarea>
-        </div>
-        <div class="field">
-          <label for="profile-tags">プロフィールタグ（カンマ区切り）</label>
-          <input id="profile-tags" type="text" placeholder="#GID, #MtF, #LGBT">
-        </div>
-        <div class="field">
-          <label for="profile-meta">メタ情報（1行につき1項目）</label>
-          <textarea id="profile-meta" rows="2" placeholder="📍 名古屋市&#10;🎂 8月30日"></textarea>
-        </div>
-
-        <details>
-          <summary>サイト詳細設定（ページタイトル・バナー・フッター）</summary>
-          <div class="field">
-            <label for="site-title">ブラウザタブのタイトル</label>
-            <input id="site-title" type="text">
-          </div>
-          <div class="grid-2">
-            <div class="field">
-              <label for="site-banner">バナー画像パス</label>
-              <input id="site-banner" type="text" placeholder="./banner.jpg">
-            </div>
-            <div class="field">
-              <label for="site-banner-alt">バナー代替テキスト</label>
-              <input id="site-banner-alt" type="text">
-            </div>
-          </div>
-          <div class="field">
-            <label for="site-footer">フッター表記</label>
-            <input id="site-footer" type="text" placeholder="© 2026 TouryuTamane">
-          </div>
-        </details>
-      </section>
-
-      <div id="sections-container"></div>
-
-      <div class="field" style="margin-bottom: 18px;">
-        <button id="add-section-btn" class="btn btn-block" type="button">+ 新しいセクションを追加</button>
+      <!-- 編集 / プレビュー切替タブ -->
+      <div class="mode-tabs" role="tablist" aria-label="表示モード切替">
+        <button id="tab-edit-btn" class="mode-tab active" type="button" role="tab" aria-selected="true">✏️ 編集モード</button>
+        <button id="tab-preview-btn" class="mode-tab" type="button" role="tab" aria-selected="false">👁️ プレビューモード</button>
       </div>
 
-      <section class="card">
-        <div class="card-title">公開設定</div>
-        <div class="field">
-          <label for="commit-message">コミットメッセージ（任意）</label>
-          <input id="commit-message" type="text" placeholder="Update content.json via admin panel">
+      <div id="edit-pane">
+        <section class="card">
+          <div class="card-title">プロフィール基本情報</div>
+          <div class="grid-2">
+            <div class="field">
+              <label for="profile-name">表示名</label>
+              <input id="profile-name" type="text" placeholder="桃琉 珠猫（とうりゅう たまね）">
+            </div>
+            <div class="field">
+              <label for="profile-handle">サブタイトル / ハンドル</label>
+              <input id="profile-handle" type="text" placeholder="@TouryuTamane">
+            </div>
+          </div>
+          <div class="field">
+            <label for="profile-bio">自己紹介テキスト（改行がそのまま反映されます）</label>
+            <textarea id="profile-bio" rows="4"></textarea>
+          </div>
+          <div class="field">
+            <label for="profile-tags">プロフィールタグ（カンマ区切り）</label>
+            <input id="profile-tags" type="text" placeholder="#GID, #MtF, #LGBT">
+          </div>
+          <div class="field">
+            <label for="profile-meta">メタ情報（1行につき1項目）</label>
+            <textarea id="profile-meta" rows="2" placeholder="📍 名古屋市&#10;🎂 8月30日"></textarea>
+          </div>
+
+          <details>
+            <summary>サイト詳細設定（ページタイトル・バナー画像アップロード・フッター）</summary>
+            <div class="field">
+              <label for="site-title">ブラウザタブのタイトル</label>
+              <input id="site-title" type="text">
+            </div>
+
+            <div class="banner-upload-box">
+              <label>バナー画像（banner.jpg）の直接アップロード</label>
+              <div class="banner-thumb-wrap">
+                <img id="banner-preview-img" src="./banner.jpg" alt="バナープレビュー">
+              </div>
+              <div id="banner-dropzone" class="banner-dropzone" tabindex="0" role="button" aria-label="バナー画像を選択またはドラッグ＆ドロップ">
+                <strong>クリックして画像を選択、またはここにドラッグ＆ドロップ</strong>
+                横幅最大 1200px に自動リサイズ＆JPEG軽量化されます（保存時に banner.jpg を更新）
+              </div>
+              <input id="banner-file-input" type="file" accept="image/*" class="hidden">
+              <div class="banner-meta-row">
+                <span id="banner-upload-info" class="banner-meta-info">現在のバナー画像を表示中</span>
+                <button id="banner-cancel-btn" class="btn btn-sm hidden" type="button">選択を取り消す</button>
+              </div>
+            </div>
+
+            <div class="grid-2">
+              <div class="field">
+                <label for="site-banner">バナー画像パス</label>
+                <input id="site-banner" type="text" placeholder="./banner.jpg">
+              </div>
+              <div class="field">
+                <label for="site-banner-alt">バナー代替テキスト</label>
+                <input id="site-banner-alt" type="text">
+              </div>
+            </div>
+            <div class="field">
+              <label for="site-footer">フッター表記</label>
+              <input id="site-footer" type="text" placeholder="© 2026 TouryuTamane">
+            </div>
+          </details>
+        </section>
+
+        <div id="sections-container"></div>
+
+        <div class="field" style="margin-bottom: 18px;">
+          <button id="add-section-btn" class="btn btn-block" type="button">+ 新しいセクションを追加</button>
         </div>
-      </section>
+
+        <section class="card">
+          <div class="card-title">公開設定</div>
+          <div class="field">
+            <label for="commit-message">コミットメッセージ（任意）</label>
+            <input id="commit-message" type="text" placeholder="Update content.json via admin panel">
+          </div>
+        </section>
+      </div>
+
+      <!-- リアルタイムプレビュー画面 -->
+      <div id="preview-pane" class="hidden">
+        <div class="preview-notice">
+          <span>公開ページのリアルタイムプレビュー（未保存の変更・選択中のバナーを反映中 / 下書きカードは非表示）</span>
+        </div>
+        <div id="preview-frame" class="preview-frame"></div>
+      </div>
     </div>
   </div>
 
@@ -509,21 +914,37 @@
       const REPO_OWNER = 'TouryuTamane';
       const REPO_NAME = 'touryu';
       const FILE_PATH = 'content.json';
+      const BANNER_PATH = 'banner.jpg';
       const BRANCH = 'main';
       const PUBLIC_URL = 'https://touryu.pages.dev/';
       const TOKEN_KEY = 'touryu_admin_github_token';
       const API_URL = `https://api.github.com/repos/${REPO_OWNER}/${REPO_NAME}/contents/${FILE_PATH}`;
+      const BANNER_API_URL = `https://api.github.com/repos/${REPO_OWNER}/${REPO_NAME}/contents/${BANNER_PATH}`;
+      const ROOT_CONTENTS_URL = `https://api.github.com/repos/${REPO_OWNER}/${REPO_NAME}/contents`;
+      const BANNER_MAX_WIDTH = 1200;
+      const BANNER_JPEG_QUALITY = 0.85;
 
       let currentSha = null;
       let contentData = null;
       let isDirty = false;
       let isBusy = false;
+      let currentMode = 'edit';
+      let pendingBanner = null; // { dataUrl, base64, width, height, byteSize, fileName }
+      let bannerCacheSeed = Date.now();
 
       // DOM elements
       const statusBanner = document.getElementById('status-banner');
       const authSection = document.getElementById('auth-section');
       const editorSection = document.getElementById('editor-section');
+      const editPane = document.getElementById('edit-pane');
+      const previewPane = document.getElementById('preview-pane');
+      const previewFrame = document.getElementById('preview-frame');
+      const tabEditBtn = document.getElementById('tab-edit-btn');
+      const tabPreviewBtn = document.getElementById('tab-preview-btn');
       const stickyBar = document.getElementById('sticky-bar');
+      const backupBtn = document.getElementById('backup-btn');
+      const restoreBtn = document.getElementById('restore-btn');
+      const restoreFileInput = document.getElementById('restore-file-input');
       const reloadBtn = document.getElementById('reload-btn');
       const logoutBtn = document.getElementById('logout-btn');
       const tokenInput = document.getElementById('token-input');
@@ -544,6 +965,12 @@
       const siteBannerAltEl = document.getElementById('site-banner-alt');
       const siteFooterEl = document.getElementById('site-footer');
       const commitMessageEl = document.getElementById('commit-message');
+
+      const bannerPreviewImg = document.getElementById('banner-preview-img');
+      const bannerDropzone = document.getElementById('banner-dropzone');
+      const bannerFileInput = document.getElementById('banner-file-input');
+      const bannerUploadInfo = document.getElementById('banner-upload-info');
+      const bannerCancelBtn = document.getElementById('banner-cancel-btn');
 
       // UTF-8 safe Base64 helpers
       function decodeBase64Utf8(base64) {
@@ -566,6 +993,33 @@
         return btoa(binary);
       }
 
+      function isSafeUrl(url) {
+        if (typeof url !== 'string') return false;
+        const trimmed = url.trim();
+        return (
+          trimmed.startsWith('https://') ||
+          trimmed.startsWith('http://') ||
+          trimmed.startsWith('mailto:') ||
+          trimmed.startsWith('/') ||
+          trimmed.startsWith('./') ||
+          trimmed.startsWith('data:image/')
+        );
+      }
+
+      function withCacheBuster(url, version) {
+        if (!url || !version) return url;
+        if (url.startsWith('data:')) return url;
+        const sep = url.includes('?') ? '&' : '?';
+        return `${url}${sep}v=${encodeURIComponent(String(version))}`;
+      }
+
+      function formatBytes(bytes) {
+        if (!Number.isFinite(bytes) || bytes < 0) return '0 B';
+        if (bytes < 1024) return `${bytes} B`;
+        if (bytes < 1024 * 1024) return `${(bytes / 1024).toFixed(1)} KB`;
+        return `${(bytes / (1024 * 1024)).toFixed(2)} MB`;
+      }
+
       function getToken() {
         return localStorage.getItem(TOKEN_KEY) || '';
       }
@@ -573,7 +1027,9 @@
       function setDirty(dirty) {
         isDirty = dirty;
         if (dirty) {
-          dirtyStatus.textContent = '未保存の変更があります';
+          dirtyStatus.textContent = pendingBanner
+            ? '未保存の変更があります（バナー画像更新あり）'
+            : '未保存の変更があります';
           dirtyStatus.className = 'dirty-status unsaved';
         } else {
           dirtyStatus.textContent = '最新の状態です';
@@ -614,6 +1070,9 @@
         publishBtn.disabled = busy;
         reloadBtn.disabled = busy;
         logoutBtn.disabled = busy;
+        backupBtn.disabled = busy;
+        restoreBtn.disabled = busy;
+        bannerCancelBtn.disabled = busy;
         if (label) {
           publishBtn.textContent = label;
         } else {
@@ -637,13 +1096,17 @@
 
       function normalizeData(raw) {
         const data = raw && typeof raw === 'object' ? raw : {};
+        const site = {
+          title: data.site?.title ?? '桃琉珠猫（とうりゅう たまね） | Touryu Lab',
+          banner: data.site?.banner ?? './banner.jpg',
+          bannerAlt: data.site?.bannerAlt ?? 'TouryuTamane バナーイラスト',
+          footer: data.site?.footer ?? '© 2026 TouryuTamane'
+        };
+        if (data.site?.bannerUpdatedAt !== undefined && data.site?.bannerUpdatedAt !== null && data.site?.bannerUpdatedAt !== '') {
+          site.bannerUpdatedAt = data.site.bannerUpdatedAt;
+        }
         return {
-          site: {
-            title: data.site?.title ?? '桃琉珠猫（とうりゅう たまね） | Touryu Lab',
-            banner: data.site?.banner ?? './banner.jpg',
-            bannerAlt: data.site?.bannerAlt ?? 'TouryuTamane バナーイラスト',
-            footer: data.site?.footer ?? '© 2026 TouryuTamane'
-          },
+          site,
           profile: {
             name: data.profile?.name ?? '',
             handle: data.profile?.handle ?? '',
@@ -659,12 +1122,136 @@
                       title: item?.title ?? '',
                       description: item?.description ?? '',
                       url: item?.url ?? '',
-                      tags: Array.isArray(item?.tags) ? item.tags.map(String) : []
+                      tags: Array.isArray(item?.tags) ? item.tags.map(String) : [],
+                      hidden: Boolean(item?.hidden)
                     }))
                   : []
               }))
             : []
         };
+      }
+
+      function getEffectiveBannerUrl() {
+        if (pendingBanner && pendingBanner.dataUrl) {
+          return pendingBanner.dataUrl;
+        }
+        const rawUrl = (contentData?.site?.banner || './banner.jpg').trim();
+        if (!isSafeUrl(rawUrl)) return './banner.jpg';
+        const ver = contentData?.site?.bannerUpdatedAt || bannerCacheSeed;
+        return withCacheBuster(rawUrl, ver);
+      }
+
+      function updateBannerPreviewUI() {
+        bannerPreviewImg.src = getEffectiveBannerUrl();
+        bannerPreviewImg.alt = contentData?.site?.bannerAlt || 'バナープレビュー';
+
+        if (pendingBanner) {
+          bannerUploadInfo.textContent = `新しいバナーを選択中: ${pendingBanner.width}×${pendingBanner.height} px / 約 ${formatBytes(pendingBanner.byteSize)}（保存時に banner.jpg を更新します）`;
+          bannerUploadInfo.className = 'banner-meta-info pending';
+          bannerCancelBtn.classList.remove('hidden');
+        } else {
+          bannerUploadInfo.textContent = '現在のバナー画像を表示中';
+          bannerUploadInfo.className = 'banner-meta-info';
+          bannerCancelBtn.classList.add('hidden');
+        }
+      }
+
+      function clearPendingBanner() {
+        pendingBanner = null;
+        bannerFileInput.value = '';
+        updateBannerPreviewUI();
+      }
+
+      function resizeImageToJpeg(file) {
+        return new Promise((resolve, reject) => {
+          if (!file || !file.type || !file.type.startsWith('image/')) {
+            reject(new Error('画像ファイル（JPEG / PNG / WebP 等）を選択してください。'));
+            return;
+          }
+
+          const objectUrl = URL.createObjectURL(file);
+          const img = new Image();
+
+          img.onload = () => {
+            try {
+              const srcWidth = img.naturalWidth || img.width;
+              const srcHeight = img.naturalHeight || img.height;
+              if (!srcWidth || !srcHeight) {
+                throw new Error('画像のサイズを取得できませんでした。');
+              }
+
+              let targetWidth = srcWidth;
+              let targetHeight = srcHeight;
+              if (srcWidth > BANNER_MAX_WIDTH) {
+                targetWidth = BANNER_MAX_WIDTH;
+                targetHeight = Math.max(1, Math.round(srcHeight * (BANNER_MAX_WIDTH / srcWidth)));
+              }
+
+              const canvas = document.createElement('canvas');
+              canvas.width = targetWidth;
+              canvas.height = targetHeight;
+              const ctx = canvas.getContext('2d');
+              if (!ctx) {
+                throw new Error('Canvas の初期化に失敗しました。');
+              }
+
+              // 透過PNG等の背景をダークテーマ色で塗りつぶしてから描画
+              ctx.fillStyle = '#0a0b0e';
+              ctx.fillRect(0, 0, targetWidth, targetHeight);
+              ctx.imageSmoothingEnabled = true;
+              ctx.imageSmoothingQuality = 'high';
+              ctx.drawImage(img, 0, 0, targetWidth, targetHeight);
+
+              const dataUrl = canvas.toDataURL('image/jpeg', BANNER_JPEG_QUALITY);
+              const commaIdx = dataUrl.indexOf(',');
+              if (commaIdx === -1) {
+                throw new Error('JPEG への変換に失敗しました。');
+              }
+              const base64 = dataUrl.slice(commaIdx + 1);
+              const byteSize = Math.floor((base64.length * 3) / 4);
+
+              resolve({
+                dataUrl,
+                base64,
+                width: targetWidth,
+                height: targetHeight,
+                byteSize,
+                fileName: file.name
+              });
+            } catch (err) {
+              reject(err);
+            } finally {
+              URL.revokeObjectURL(objectUrl);
+            }
+          };
+
+          img.onerror = () => {
+            URL.revokeObjectURL(objectUrl);
+            reject(new Error('画像の読み込みに失敗しました。対応している画像形式か確認してください。'));
+          };
+
+          img.src = objectUrl;
+        });
+      }
+
+      async function handleBannerFile(file) {
+        if (!file || isBusy) return;
+        try {
+          const resized = await resizeImageToJpeg(file);
+          pendingBanner = resized;
+          if (!siteBannerEl.value.trim()) {
+            siteBannerEl.value = './banner.jpg';
+            if (contentData) contentData.site.banner = './banner.jpg';
+          }
+          updateBannerPreviewUI();
+          setDirty(true);
+          showStatus(
+            'info',
+            `バナー画像を ${resized.width}×${resized.height} px（約 ${formatBytes(resized.byteSize)}）の JPEG にリサイズしました。「保存して公開」を押すと banner.jpg が更新されます。`
+          );
+        } catch (err) {
+          showStatus('error', err.message || 'バナー画像の処理に失敗しました。');
+        }
       }
 
       function populateProfileForm() {
@@ -678,6 +1265,7 @@
         siteBannerEl.value = contentData.site.banner;
         siteBannerAltEl.value = contentData.site.bannerAlt;
         siteFooterEl.value = contentData.site.footer;
+        updateBannerPreviewUI();
       }
 
       function syncProfileFromForm() {
@@ -692,6 +1280,168 @@
         contentData.site.banner = siteBannerEl.value;
         contentData.site.bannerAlt = siteBannerAltEl.value;
         contentData.site.footer = siteFooterEl.value;
+      }
+
+      function renderMultilineText(el, text) {
+        el.textContent = '';
+        const lines = String(text || '').split(/\r?\n/);
+        lines.forEach((line, idx) => {
+          if (idx > 0) el.appendChild(document.createElement('br'));
+          el.appendChild(document.createTextNode(line));
+        });
+      }
+
+      function renderPreview() {
+        if (!contentData) return;
+        syncProfileFromForm();
+        previewFrame.textContent = '';
+
+        const container = document.createElement('div');
+        container.className = 'pv-container';
+
+        // Banner
+        const bannerWrap = document.createElement('div');
+        bannerWrap.className = 'pv-banner';
+        const bannerImg = document.createElement('img');
+        bannerImg.src = getEffectiveBannerUrl();
+        bannerImg.alt = contentData.site.bannerAlt || 'バナー画像';
+        bannerWrap.appendChild(bannerImg);
+        container.appendChild(bannerWrap);
+
+        // Profile header
+        const header = document.createElement('header');
+        header.className = 'pv-profile-header';
+
+        const nameEl = document.createElement('h1');
+        nameEl.className = 'pv-name';
+        nameEl.textContent = contentData.profile.name || '';
+        header.appendChild(nameEl);
+
+        const handleEl = document.createElement('div');
+        handleEl.className = 'pv-handle';
+        handleEl.textContent = contentData.profile.handle || '';
+        header.appendChild(handleEl);
+
+        const bioEl = document.createElement('p');
+        bioEl.className = 'pv-bio';
+        renderMultilineText(bioEl, contentData.profile.bio || '');
+        header.appendChild(bioEl);
+
+        const validProfileTags = (contentData.profile.tags || []).filter((t) => typeof t === 'string' && t.trim() !== '');
+        if (validProfileTags.length > 0) {
+          const tagsEl = document.createElement('div');
+          tagsEl.className = 'pv-tags';
+          validProfileTags.forEach((tag) => {
+            const span = document.createElement('span');
+            span.className = 'pv-tag';
+            span.textContent = tag.trim();
+            tagsEl.appendChild(span);
+          });
+          header.appendChild(tagsEl);
+        }
+
+        const validMeta = (contentData.profile.meta || []).filter((m) => typeof m === 'string' && m.trim() !== '');
+        if (validMeta.length > 0) {
+          const metaEl = document.createElement('div');
+          metaEl.className = 'pv-meta';
+          validMeta.forEach((item) => {
+            const span = document.createElement('span');
+            span.textContent = item.trim();
+            metaEl.appendChild(span);
+          });
+          header.appendChild(metaEl);
+        }
+
+        container.appendChild(header);
+
+        // Sections (skip hidden === true cards)
+        const main = document.createElement('main');
+        (contentData.sections || []).forEach((section) => {
+          if (!section || typeof section !== 'object') return;
+          const items = Array.isArray(section.items) ? section.items : [];
+          const visibleItems = items.filter((item) => item && typeof item === 'object' && item.hidden !== true);
+          if (visibleItems.length === 0) return;
+
+          const titleDiv = document.createElement('div');
+          titleDiv.className = 'pv-section-title';
+          titleDiv.textContent = section.title || '';
+          main.appendChild(titleDiv);
+
+          const grid = document.createElement('div');
+          grid.className = 'pv-links-grid';
+
+          visibleItems.forEach((item) => {
+            const a = document.createElement('a');
+            a.className = 'pv-link-card';
+            a.href = isSafeUrl(item.url) ? item.url.trim() : '#';
+            a.target = '_blank';
+            a.rel = 'noopener noreferrer';
+
+            const info = document.createElement('div');
+            info.className = 'pv-link-info';
+
+            const strong = document.createElement('strong');
+            strong.textContent = item.title || '';
+            info.appendChild(strong);
+
+            if (item.description) {
+              const desc = document.createElement('span');
+              desc.textContent = item.description;
+              info.appendChild(desc);
+            }
+
+            if (Array.isArray(item.tags)) {
+              const validTags = item.tags.filter((t) => typeof t === 'string' && t.trim() !== '');
+              if (validTags.length > 0) {
+                const cardTags = document.createElement('div');
+                cardTags.className = 'pv-card-tags';
+                validTags.forEach((t) => {
+                  const tagSpan = document.createElement('span');
+                  tagSpan.className = 'pv-card-tag';
+                  tagSpan.textContent = t.trim();
+                  cardTags.appendChild(tagSpan);
+                });
+                info.appendChild(cardTags);
+              }
+            }
+
+            const arrow = document.createElement('span');
+            arrow.className = 'pv-arrow';
+            arrow.textContent = '→';
+
+            a.appendChild(info);
+            a.appendChild(arrow);
+            grid.appendChild(a);
+          });
+
+          main.appendChild(grid);
+        });
+        container.appendChild(main);
+
+        // Footer
+        const footer = document.createElement('footer');
+        footer.className = 'pv-footer';
+        footer.textContent = contentData.site.footer || '';
+        container.appendChild(footer);
+
+        previewFrame.appendChild(container);
+      }
+
+      function setMode(mode) {
+        currentMode = mode === 'preview' ? 'preview' : 'edit';
+        const isPreview = currentMode === 'preview';
+
+        tabEditBtn.classList.toggle('active', !isPreview);
+        tabEditBtn.setAttribute('aria-selected', String(!isPreview));
+        tabPreviewBtn.classList.toggle('active', isPreview);
+        tabPreviewBtn.setAttribute('aria-selected', String(isPreview));
+
+        editPane.classList.toggle('hidden', isPreview);
+        previewPane.classList.toggle('hidden', !isPreview);
+
+        if (isPreview) {
+          renderPreview();
+        }
       }
 
       function renderSections() {
@@ -771,18 +1521,67 @@
 
           // Items in section
           section.items.forEach((item, itemIdx) => {
+            const isDraft = item.hidden === true;
             const itemBox = document.createElement('div');
-            itemBox.className = 'item-box';
+            itemBox.className = isDraft ? 'item-box is-draft' : 'item-box';
 
             const itemHead = document.createElement('div');
             itemHead.className = 'item-head';
 
+            const badgeWrap = document.createElement('div');
+            badgeWrap.className = 'item-badge-wrap';
+
             const badge = document.createElement('span');
             badge.className = 'item-badge';
             badge.textContent = `カード #${itemIdx + 1}`;
+            badgeWrap.appendChild(badge);
+
+            if (isDraft) {
+              const draftPill = document.createElement('span');
+              draftPill.className = 'draft-pill';
+              draftPill.textContent = '下書き（非表示）';
+              badgeWrap.appendChild(draftPill);
+            }
 
             const itemControls = document.createElement('div');
             itemControls.className = 'item-controls';
+
+            // 公開 / 下書きスイッチ
+            const draftSwitch = document.createElement('label');
+            draftSwitch.className = 'draft-switch';
+            draftSwitch.title = '公開 / 下書き（非表示）を切り替え';
+            const draftCheckbox = document.createElement('input');
+            draftCheckbox.type = 'checkbox';
+            draftCheckbox.checked = isDraft;
+            draftCheckbox.setAttribute('aria-label', '下書き（非表示）にする');
+            const draftLabelText = document.createElement('span');
+            draftLabelText.textContent = isDraft ? '下書き' : '公開';
+            draftCheckbox.addEventListener('change', (e) => {
+              item.hidden = e.target.checked;
+              setDirty(true);
+              renderSections();
+            });
+            draftSwitch.appendChild(draftCheckbox);
+            draftSwitch.appendChild(draftLabelText);
+
+            // 複製ボタン
+            const dupBtn = document.createElement('button');
+            dupBtn.type = 'button';
+            dupBtn.className = 'btn btn-sm';
+            dupBtn.textContent = '複製';
+            dupBtn.title = 'このカードを複製してすぐ下に挿入';
+            dupBtn.addEventListener('click', () => {
+              const copy = {
+                title: item.title ? `${item.title} (コピー)` : '(コピー)',
+                description: item.description || '',
+                url: item.url || '',
+                tags: Array.isArray(item.tags) ? [...item.tags] : [],
+                hidden: Boolean(item.hidden)
+              };
+              section.items.splice(itemIdx + 1, 0, copy);
+              setDirty(true);
+              renderSections();
+            });
 
             const upBtn = document.createElement('button');
             upBtn.type = 'button';
@@ -824,11 +1623,13 @@
               renderSections();
             });
 
+            itemControls.appendChild(draftSwitch);
+            itemControls.appendChild(dupBtn);
             itemControls.appendChild(upBtn);
             itemControls.appendChild(downBtn);
             itemControls.appendChild(delBtn);
 
-            itemHead.appendChild(badge);
+            itemHead.appendChild(badgeWrap);
             itemHead.appendChild(itemControls);
             itemBox.appendChild(itemHead);
 
@@ -914,7 +1715,7 @@
           addItemBtn.className = 'btn btn-sm btn-block';
           addItemBtn.textContent = '+ このセクションにカードを追加';
           addItemBtn.addEventListener('click', () => {
-            section.items.push({ title: '', description: '', url: '', tags: [] });
+            section.items.push({ title: '', description: '', url: '', tags: [], hidden: false });
             setDirty(true);
             renderSections();
           });
@@ -924,10 +1725,103 @@
         });
       }
 
+      function validateImportedData(parsed) {
+        if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) {
+          return 'JSON のルートはオブジェクトである必要があります。';
+        }
+        const hasKnownKey =
+          Object.prototype.hasOwnProperty.call(parsed, 'site') ||
+          Object.prototype.hasOwnProperty.call(parsed, 'profile') ||
+          Object.prototype.hasOwnProperty.call(parsed, 'sections');
+        if (!hasKnownKey) {
+          return 'Touryu Lab のバックアップ形式（site / profile / sections）ではありません。';
+        }
+        if (parsed.site !== undefined && (typeof parsed.site !== 'object' || parsed.site === null || Array.isArray(parsed.site))) {
+          return 'site フィールドの形式が不正です。';
+        }
+        if (parsed.profile !== undefined && (typeof parsed.profile !== 'object' || parsed.profile === null || Array.isArray(parsed.profile))) {
+          return 'profile フィールドの形式が不正です。';
+        }
+        if (parsed.sections !== undefined) {
+          if (!Array.isArray(parsed.sections)) {
+            return 'sections フィールドは配列である必要があります。';
+          }
+          for (let i = 0; i < parsed.sections.length; i++) {
+            const sec = parsed.sections[i];
+            if (!sec || typeof sec !== 'object' || Array.isArray(sec)) {
+              return `sections[${i}] の形式が不正です。`;
+            }
+            if (sec.items !== undefined && !Array.isArray(sec.items)) {
+              return `sections[${i}].items は配列である必要があります。`;
+            }
+          }
+        }
+        return null;
+      }
+
+      function handleBackup() {
+        if (!contentData) return;
+        syncProfileFromForm();
+        const jsonString = JSON.stringify(contentData, null, 2) + '\n';
+        const now = new Date();
+        const y = now.getFullYear();
+        const m = String(now.getMonth() + 1).padStart(2, '0');
+        const d = String(now.getDate()).padStart(2, '0');
+        const filename = `touryu-backup-${y}${m}${d}.json`;
+
+        const blob = new Blob([jsonString], { type: 'application/json;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = filename;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+
+        showStatus('info', `バックアップファイル（${filename}）をダウンロードしました。`);
+      }
+
+      async function handleRestoreFile(file) {
+        if (!file) return;
+        try {
+          const text = await file.text();
+          let parsed;
+          try {
+            parsed = JSON.parse(text);
+          } catch {
+            throw new Error('JSON の構文エラーです。正しい JSON ファイルを選択してください。');
+          }
+
+          const validationError = validateImportedData(parsed);
+          if (validationError) {
+            throw new Error(`復元できませんでした: ${validationError}`);
+          }
+
+          contentData = normalizeData(parsed);
+          populateProfileForm();
+          renderSections();
+          if (currentMode === 'preview') {
+            renderPreview();
+          }
+          setDirty(true);
+          showStatus(
+            'success',
+            `「${file.name}」の内容をフォームに復元しました（まだ GitHub には反映されていません）。内容を確認し、問題なければ「保存して公開」を押してください。`
+          );
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        } catch (err) {
+          showStatus('error', err.message || 'JSON ファイルの読み込みに失敗しました。');
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+      }
+
       function showAuthView() {
         authSection.classList.remove('hidden');
         editorSection.classList.add('hidden');
         stickyBar.classList.add('hidden');
+        backupBtn.classList.add('hidden');
+        restoreBtn.classList.add('hidden');
         reloadBtn.classList.add('hidden');
         logoutBtn.classList.add('hidden');
       }
@@ -936,8 +1830,77 @@
         authSection.classList.add('hidden');
         editorSection.classList.remove('hidden');
         stickyBar.classList.remove('hidden');
+        backupBtn.classList.remove('hidden');
+        restoreBtn.classList.remove('hidden');
         reloadBtn.classList.remove('hidden');
         logoutBtn.classList.remove('hidden');
+      }
+
+      async function fetchFileShaFromRoot(token, filename) {
+        const res = await fetch(`${ROOT_CONTENTS_URL}?ref=${encodeURIComponent(BRANCH)}&_=${Date.now()}`, {
+          method: 'GET',
+          headers: {
+            'Authorization': `Bearer ${token}`,
+            'Accept': 'application/vnd.github+json',
+            'X-GitHub-Api-Version': '2022-11-28'
+          },
+          cache: 'no-store'
+        });
+
+        if (res.status === 401) {
+          throw new Error('認証に失敗しました（401）。トークンを再確認してください。');
+        }
+        if (res.status === 403) {
+          throw new Error('アクセス権限がありません（403）。Contents 権限を確認してください。');
+        }
+        if (!res.ok) {
+          const errBody = await res.json().catch(() => ({}));
+          throw new Error(`リポジトリ情報の取得に失敗しました（HTTP ${res.status}）: ${errBody.message || ''}`);
+        }
+
+        const entries = await res.json();
+        if (!Array.isArray(entries)) return null;
+        const target = entries.find((entry) => entry && entry.name === filename);
+        return target ? target.sha : null;
+      }
+
+      async function uploadBannerToGitHub(token, baseMessage) {
+        const existingSha = await fetchFileShaFromRoot(token, BANNER_PATH);
+        const payload = {
+          message: `${baseMessage} (banner.jpg)`,
+          content: pendingBanner.base64,
+          branch: BRANCH
+        };
+        if (existingSha) {
+          payload.sha = existingSha;
+        }
+
+        const res = await fetch(BANNER_API_URL, {
+          method: 'PUT',
+          headers: {
+            'Authorization': `Bearer ${token}`,
+            'Accept': 'application/vnd.github+json',
+            'Content-Type': 'application/json',
+            'X-GitHub-Api-Version': '2022-11-28'
+          },
+          body: JSON.stringify(payload)
+        });
+
+        const resData = await res.json().catch(() => ({}));
+        if (res.status === 401) {
+          throw new Error('バナー画像のアップロード認証に失敗しました（401）。');
+        }
+        if (res.status === 403) {
+          throw new Error('バナー画像の書き込み権限がありません（403）。Contents: Read and write 権限を確認してください。');
+        }
+        if (res.status === 409) {
+          throw new Error('banner.jpg の更新で競合が発生しました（409）。もう一度「保存して公開」をお試しください。');
+        }
+        if (!res.ok) {
+          throw new Error(`banner.jpg の保存に失敗しました（HTTP ${res.status}）: ${resData.message || ''}`);
+        }
+
+        return resData;
       }
 
       async function loadFromGitHub() {
@@ -981,10 +1944,14 @@
 
           currentSha = fileObj.sha;
           contentData = normalizeData(parsed);
+          bannerCacheSeed = Date.now();
+          pendingBanner = null;
+          bannerFileInput.value = '';
 
           populateProfileForm();
           renderSections();
           showEditorView();
+          setMode('edit');
           setDirty(false);
           clearStatus();
         } catch (err) {
@@ -1007,14 +1974,34 @@
 
         syncProfileFromForm();
 
-        const jsonString = JSON.stringify(contentData, null, 2) + '\n';
-        const encodedContent = encodeBase64Utf8(jsonString);
         const message = commitMessageEl.value.trim() || 'Update content.json via admin panel';
+        const hasNewBanner = Boolean(pendingBanner);
 
-        setBusy(true, '公開中...');
-        showStatus('info', 'GitHub にコミット・プッシュしています...');
+        setBusy(true, hasNewBanner ? '画像・設定を公開中...' : '公開中...');
+        showStatus(
+          'info',
+          hasNewBanner
+            ? 'GitHub に banner.jpg と content.json をコミット・プッシュしています...'
+            : 'GitHub にコミット・プッシュしています...'
+        );
 
         try {
+          if (hasNewBanner) {
+            await uploadBannerToGitHub(token, message);
+            const nowTs = Date.now();
+            contentData.site.bannerUpdatedAt = nowTs;
+            if (!contentData.site.banner || !contentData.site.banner.trim()) {
+              contentData.site.banner = './banner.jpg';
+              siteBannerEl.value = './banner.jpg';
+            }
+            bannerCacheSeed = nowTs;
+            pendingBanner = null;
+            bannerFileInput.value = '';
+          }
+
+          const jsonString = JSON.stringify(contentData, null, 2) + '\n';
+          const encodedContent = encodeBase64Utf8(jsonString);
+
           const payload = {
             message,
             content: encodedContent,
@@ -1055,6 +2042,10 @@
           }
 
           commitMessageEl.value = '';
+          updateBannerPreviewUI();
+          if (currentMode === 'preview') {
+            renderPreview();
+          }
           setDirty(false);
 
           const links = [
@@ -1066,11 +2057,14 @@
 
           showStatus(
             'success',
-            '保存して GitHub へプッシュしました！Cloudflare Pages へ自動デプロイされます（反映まで約30〜60秒ほどかかります）。',
+            hasNewBanner
+              ? 'バナー画像（banner.jpg）と content.json を GitHub へプッシュしました！Cloudflare Pages へ自動デプロイされます（反映まで約30〜60秒ほどかかります）。'
+              : '保存して GitHub へプッシュしました！Cloudflare Pages へ自動デプロイされます（反映まで約30〜60秒ほどかかります）。',
             links
           );
           window.scrollTo({ top: 0, behavior: 'smooth' });
         } catch (err) {
+          updateBannerPreviewUI();
           showStatus('error', err.message || '保存中にエラーが発生しました。');
           window.scrollTo({ top: 0, behavior: 'smooth' });
         } finally {
@@ -1103,6 +2097,67 @@
         }
       });
 
+      tabEditBtn.addEventListener('click', () => setMode('edit'));
+      tabPreviewBtn.addEventListener('click', () => setMode('preview'));
+
+      backupBtn.addEventListener('click', handleBackup);
+
+      restoreBtn.addEventListener('click', () => {
+        if (isBusy) return;
+        restoreFileInput.click();
+      });
+
+      restoreFileInput.addEventListener('change', (e) => {
+        const file = e.target.files && e.target.files[0];
+        e.target.value = '';
+        if (file) {
+          handleRestoreFile(file);
+        }
+      });
+
+      bannerDropzone.addEventListener('click', () => {
+        if (isBusy) return;
+        bannerFileInput.click();
+      });
+
+      bannerDropzone.addEventListener('keydown', (e) => {
+        if ((e.key === 'Enter' || e.key === ' ') && !isBusy) {
+          e.preventDefault();
+          bannerFileInput.click();
+        }
+      });
+
+      bannerDropzone.addEventListener('dragover', (e) => {
+        e.preventDefault();
+        if (!isBusy) bannerDropzone.classList.add('dragover');
+      });
+
+      bannerDropzone.addEventListener('dragleave', () => {
+        bannerDropzone.classList.remove('dragover');
+      });
+
+      bannerDropzone.addEventListener('drop', (e) => {
+        e.preventDefault();
+        bannerDropzone.classList.remove('dragover');
+        if (isBusy) return;
+        const file = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0];
+        if (file) {
+          handleBannerFile(file);
+        }
+      });
+
+      bannerFileInput.addEventListener('change', (e) => {
+        const file = e.target.files && e.target.files[0];
+        if (file) {
+          handleBannerFile(file);
+        }
+      });
+
+      bannerCancelBtn.addEventListener('click', () => {
+        clearPendingBanner();
+        showStatus('info', 'バナー画像の選択を取り消しました。');
+      });
+
       reloadBtn.addEventListener('click', () => {
         if (isDirty && !confirm('未保存の変更があります。破棄して最新データを読み込みますか？')) {
           return;
@@ -1117,6 +2172,9 @@
         localStorage.removeItem(TOKEN_KEY);
         currentSha = null;
         contentData = null;
+        pendingBanner = null;
+        bannerFileInput.value = '';
+        setMode('edit');
         setDirty(false);
         showAuthView();
         showStatus('info', 'ログアウトしました（ブラウザからトークンを削除しました）。');
@@ -1133,13 +2191,19 @@
         siteBannerAltEl,
         siteFooterEl
       ].forEach((el) => {
-        el.addEventListener('input', () => setDirty(true));
+        el.addEventListener('input', () => {
+          setDirty(true);
+          if (el === siteBannerEl || el === siteBannerAltEl) {
+            syncProfileFromForm();
+            updateBannerPreviewUI();
+          }
+        });
       });
 
       addSectionBtn.addEventListener('click', () => {
         contentData.sections.push({
           title: '新しいセクション',
-          items: [{ title: '', description: '', url: '', tags: [] }]
+          items: [{ title: '', description: '', url: '', tags: [], hidden: false }]
         });
         setDirty(true);
         renderSections();

@@ -266,6 +266,13 @@
         });
       }
 
+      function withCacheBuster(url, version) {
+        if (!url || !version) return url;
+        if (url.startsWith('data:')) return url;
+        const sep = url.includes('?') ? '&' : '?';
+        return `${url}${sep}v=${encodeURIComponent(String(version))}`;
+      }
+
       function renderContent(data) {
         if (!data || typeof data !== 'object') return;
 
@@ -274,7 +281,7 @@
           if (data.site.title) document.title = data.site.title;
           const bannerImg = document.getElementById('banner-img');
           if (bannerImg && data.site.banner && isSafeUrl(data.site.banner)) {
-            bannerImg.src = data.site.banner;
+            bannerImg.src = withCacheBuster(data.site.banner.trim(), data.site.bannerUpdatedAt);
           }
           if (bannerImg && data.site.bannerAlt) {
             bannerImg.alt = data.site.bannerAlt;
@@ -333,6 +340,10 @@
           const frag = document.createDocumentFragment();
           data.sections.forEach((section) => {
             if (!section || typeof section !== 'object') return;
+            const items = Array.isArray(section.items) ? section.items : [];
+            const visibleItems = items.filter((item) => item && typeof item === 'object' && item.hidden !== true);
+            if (visibleItems.length === 0) return;
+
             const titleDiv = document.createElement('div');
             titleDiv.className = 'section-title';
             titleDiv.textContent = section.title || '';
@@ -340,9 +351,7 @@
 
             const grid = document.createElement('div');
             grid.className = 'links-grid';
-            const items = Array.isArray(section.items) ? section.items : [];
-            items.forEach((item) => {
-              if (!item || typeof item !== 'object') return;
+            visibleItems.forEach((item) => {
               const a = document.createElement('a');
               a.className = 'link-card';
               a.href = isSafeUrl(item.url) ? item.url.trim() : '#';
